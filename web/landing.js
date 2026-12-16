@@ -168,48 +168,100 @@ body.dm-web-on .dm-links a.is-active{color:var(--w-ink);background:var(--w-surf2
 @media(min-width:1020px) and (min-height:541px){.dm-links{display:flex}.dm-nav-util,.dm-nav-login{display:inline-flex}.dm-nav-sep{display:block}.dm-mmenu{display:none}}
 @media(max-width:720px){.dm-nav{height:60px;gap:8px}.dm-navwrap.is-scrolled .dm-nav{height:58px}.dm-brand{font-size:16px}.dm-nav-cta{padding:0 15px;font-size:13px;min-height:38px}}
 
-/* Hero Section */
-.dm-hero{display:grid;grid-template-columns:1fr;gap:30px;align-items:stretch;padding:32px 0 40px}
-@media(min-width:940px){.dm-hero{grid-template-columns:1.1fr .9fr;gap:48px;padding:52px 0 56px}}
-.dm-hero-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0}
-.dm-kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ora);background:var(--ora-soft);border:1px solid var(--ora-bdr);border-radius:10px;padding:5px 11px;margin-bottom:14px;letter-spacing:.01em}
-.dm-kicker-dot{width:7px;height:7px;border-radius:50%;background:var(--ora);flex:none}
-.dm-h1{font-family:var(--font-disp);font-size:clamp(32px,4.2vw,52px);line-height:1.08;letter-spacing:-.025em;margin:0 0 16px;color:var(--w-ink);text-wrap:balance;max-width:17ch}
-.dm-h1 .ora{color:var(--ora)}
-.dm-lead{font-size:17px;line-height:1.6;color:var(--w-mut);max-width:52ch;margin:0 0 24px}
-.dm-cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px}
-.dm-btn-pri{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:13px 24px;min-height:48px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;box-shadow:0 10px 24px rgba(37,137,255,.26)}
-.dm-btn-pri:hover{background:var(--acc-h)}
-.dm-btn-ora{background:linear-gradient(135deg,var(--ora),var(--ora-h));color:#fff;border:0;border-radius:12px;padding:12px 20px;min-height:48px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;box-shadow:0 10px 24px rgba(245,130,32,.26)}
-.dm-btn-ora:hover{filter:brightness(1.06)}
-.dm-btn-sec{background:var(--w-surf);color:var(--w-ink);border:1px solid var(--w-bdr);border-radius:12px;padding:12px 20px;min-height:48px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none}
-.dm-btn-sec:hover{border-color:var(--acc);text-decoration:none}
-.dm-hero-soc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
-.dm-soc-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;min-height:34px;border-radius:10px;background:var(--w-surf);border:1px solid var(--w-bdr);color:var(--w-ink);font-size:12.5px;font-weight:700;text-decoration:none;transition:border-color .16s ease,color .16s ease,transform .16s var(--ease)}
-.dm-soc-pill svg{width:15px;height:15px;flex:none}
-.dm-trust{font-size:13px;color:var(--w-mut);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* Hero Section — focused, airy, zero contact/social clutter */
+.dm-hero-wrap{position:relative;margin:0;padding:0}
+.dm-hero-wrap::before{content:'';position:absolute;top:-64px;left:50%;transform:translateX(-50%);width:100vw;height:560px;background:radial-gradient(620px 320px at 24% 34%,rgba(37,137,255,.09),transparent 72%),radial-gradient(500px 280px at 78% 36%,rgba(232,113,18,.07),transparent 72%);pointer-events:none;z-index:0}
+html[data-theme="dark"] .dm-hero-wrap::before{background:radial-gradient(640px 340px at 24% 34%,rgba(59,130,246,.15),transparent 74%),radial-gradient(500px 300px at 78% 38%,rgba(245,130,32,.10),transparent 74%)}
+.dm-hero{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:center;padding:36px 0 44px}
+@media(min-width:960px){.dm-hero{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;padding:64px 0 68px}}
+.dm-hero-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0;width:100%}
+.dm-h1{font-family:var(--font-disp);font-size:clamp(34px,4.5vw,54px);font-weight:800;line-height:1.06;letter-spacing:-.03em;margin:0 0 18px;color:var(--w-ink);text-wrap:balance;max-width:16ch}
+.dm-h1 .ora{color:var(--ora-ink)}
+.dm-lead{font-size:17px;line-height:1.62;color:var(--w-mut);max-width:48ch;margin:0 0 28px}
 
-/* Live App Phone Showcase */
-.dm-phone-col{display:flex;justify-content:center;align-items:center}
-.dm-phone{width:100%;max-width:390px;background:var(--w-surf);border:1px solid var(--w-bdr);border-radius:28px;padding:16px;box-shadow:var(--w-sh);position:relative;contain:layout style}
-.dm-phone-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
-.dm-phone-title{font-family:var(--font-disp);font-weight:800;font-size:15px;color:var(--w-ink)}
-.dm-phone-loc{font-size:12px;color:var(--w-mut)}
-.dm-phone-cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-.dm-pcat{background:var(--w-bg);color:var(--w-mut);border:1px solid var(--w-bdr);border-radius:10px;padding:6px 11px;min-height:32px;font-size:12px;font-weight:700;white-space:nowrap;flex-shrink:0}
-.dm-pcat.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.dm-phone-banner{background:linear-gradient(135deg,#174EA6 25%,#2589FF 78%,rgba(245,130,32,.85) 140%);color:#fff;border-radius:16px;padding:14px 16px;margin:6px 0 12px;position:relative;overflow:hidden}
-.dm-phone-tag{display:inline-block;font-size:11px;font-weight:800;background:var(--ora);color:#fff;padding:2px 8px;border-radius:6px;margin-bottom:6px}
-.dm-phone-banner b{display:block;font-family:var(--font-disp);font-size:16px;margin-bottom:2px}
-.dm-phone-banner span{font-size:12px;opacity:.92}
-.dm-phone-list{display:grid;gap:8px}
-.dm-pshop{display:flex;align-items:center;gap:11px;background:var(--w-bg);border:1px solid var(--w-bdr);border-radius:14px;padding:9px;cursor:pointer;text-align:left;width:100%;color:var(--w-ink);transition:border-color .16s ease,transform .16s var(--ease)}
-.dm-pshop-img{width:48px;height:48px;border-radius:11px;overflow:hidden;position:relative;display:grid;place-items:center;flex:none;background:var(--w-surf2)}
-.dm-pshop-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dm-pshop-tx{flex:1;min-width:0}
-.dm-pshop-tx b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dm-pshop-tx span{font-size:12px;color:var(--w-mut)}
-.dm-pshop-go{font-size:12px;font-weight:700;color:var(--ora);white-space:nowrap}
+.dm-cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;max-width:100%}
+body.dm-web-on .dm-btn-pri,body.dm-web-on a.dm-btn-pri{background:var(--acc-fill);color:#fff;border:0;border-radius:12px;padding:13px 24px;min-height:48px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px rgba(29,99,216,.26);transition:background-color .16s ease,box-shadow .16s ease}
+body.dm-web-on .dm-btn-pri:hover,body.dm-web-on a.dm-btn-pri:hover{background:var(--acc-fill-h);color:#fff;text-decoration:none;filter:none}
+body.dm-web-on .dm-btn-ora,body.dm-web-on a.dm-btn-ora{background-color:var(--ora-fill);background-image:linear-gradient(135deg,var(--ora-fill),var(--ora-fill-h));color:#fff;border:0;border-radius:12px;padding:12px 22px;min-height:48px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px rgba(194,65,12,.26);transition:filter .16s ease,box-shadow .16s ease}
+body.dm-web-on .dm-btn-ora:hover,body.dm-web-on a.dm-btn-ora:hover{filter:brightness(1.07);color:#fff;text-decoration:none}
+body.dm-web-on .dm-btn-sec,body.dm-web-on a.dm-btn-sec{background:var(--w-surf);color:var(--w-ink);border:1px solid var(--w-bdr-strong);border-radius:12px;padding:12px 20px;min-height:48px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-decoration:none;transition:border-color .16s ease,color .16s ease,background-color .16s ease}
+body.dm-web-on .dm-btn-sec:hover,body.dm-web-on a.dm-btn-sec:hover{border-color:var(--acc-ring);color:var(--acc-ink);background:var(--w-surf2);text-decoration:none;filter:none}
+
+/* Clean Hero Key-Facts Strip */
+.dm-hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:100%;max-width:540px;margin-top:34px}
+.dm-hstat{min-width:0}
+.dm-hstat b{display:block;font-family:var(--font-disp);font-size:18px;font-weight:800;color:var(--w-ink);line-height:1.2;font-variant-numeric:tabular-nums}
+.dm-hstat b.ora{color:var(--ora-ink)}
+.dm-hstat span{display:block;font-size:13px;color:var(--w-mut);margin-top:4px;line-height:1.4}
+
+/* Seamless Animated Delivery Route Map */
+.dm-phone-col{display:flex;justify-content:center;align-items:center;min-width:0;width:100%}
+.dm-route-stage{width:100%;max-width:520px;min-width:0;position:relative;display:flex;flex-direction:column;gap:8px}
+.dm-rc-map{position:relative;width:100%;aspect-ratio:520/348;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
+.dm-rc-map svg{display:block;width:100%;height:100%}
+.dm-map-node{cursor:pointer;outline:none}
+.dm-map-node .dm-mn-pin{transition:r .16s ease,stroke .16s ease,fill .16s ease}
+.dm-map-node .dm-mn-pill{fill:var(--w-surf);stroke:var(--w-bdr-strong);stroke-width:1.1;transition:stroke .16s ease,fill .16s ease}
+.dm-map-node .dm-mn-txt{fill:var(--w-ink);transition:fill .16s ease}
+.dm-map-node.on .dm-mn-pill{fill:var(--w-surf);stroke:var(--ok-bdr);stroke-width:1.4}
+.dm-map-node:focus-visible .dm-mn-pill{stroke:var(--acc-ring);stroke-width:2.2}
+@keyframes dmRouteFlow{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+.dm-route-flow{animation:dmRouteFlow 1.5s linear infinite}
+.dm-rider-static{display:none}
+.dm-route-bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:0 12px;font-size:13px;color:var(--w-mut)}
+.dm-phone-all{background:var(--acc-soft);color:var(--acc-ink);border:1px solid var(--acc-bdr);border-radius:99px;padding:8px 16px;min-height:40px;font-size:13px;font-weight:700;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:6px;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
+
+/* Open Now — Editorial Full-Bleed Poster Carousel */
+.dm-sec-hd-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.dm-sec-hd-row .dm-sec-hd{margin:0}
+.dm-reel-wrap{position:relative;margin:0 -20px}
+@media(min-width:1200px){
+  .dm-reel-wrap{margin:0}
+  .dm-reel-wrap::after{content:'';position:absolute;top:0;right:0;bottom:14px;width:64px;pointer-events:none;z-index:3;background:linear-gradient(90deg,transparent,var(--w-bg))}
+}
+.dm-reel-nav{position:absolute;top:42%;z-index:5;width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;background:rgba(7,11,20,.78);border:1px solid rgba(255,255,255,.18);color:#F8FAFC;box-shadow:0 6px 20px rgba(0,0,0,.38);display:inline-grid;place-items:center;transform:translateY(-50%);transition:opacity .18s ease,transform .18s var(--ease),background-color .16s ease,border-color .16s ease,color .16s ease;-webkit-tap-highlight-color:transparent}
+.dm-reel-nav.prev{left:8px}
+.dm-reel-nav.next{right:8px}
+@media(min-width:760px){
+  .dm-reel-nav{width:42px;height:42px;min-height:42px}
+  .dm-reel-nav.prev{left:12px}
+  .dm-reel-nav.next{right:12px}
+}
+:root[data-theme="light"] .dm-reel-nav{background:rgba(255,255,255,.92);border-color:rgba(15,23,42,.14);color:#0F172A;box-shadow:0 6px 20px rgba(15,23,42,.16)}
+body.dm-web-on .dm-reel-nav:active{transform:translateY(-50%) scale(.94);border-color:var(--ora-fill);filter:none}
+.dm-reel-nav.is-hidden{opacity:0;pointer-events:none;transform:translateY(-50%) scale(.88)}
+.dm-reel{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:20px;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;padding:4px 20px 14px;scrollbar-width:none}
+.dm-reel::-webkit-scrollbar{display:none}
+@media(min-width:1200px){.dm-reel{scroll-padding-inline:2px 56px;padding:4px 56px 14px 2px}}
+.dm-poster{position:relative;flex:0 0 272px;height:348px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.10);background:#0c1322;padding:0;text-align:left;cursor:pointer;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:space-between;color:#F8FAFC;contain:layout style;-webkit-tap-highlight-color:transparent;user-select:none;transition:border-color .18s ease,box-shadow .18s ease}
+.dm-poster:last-child{scroll-snap-align:end}
+body.dm-web-on .dm-poster:active,body.dm-web-on .dm-poster:hover,body.dm-web-on .dm-cat-cell:active,body.dm-web-on .dm-fq:active{transform:none;filter:none}
+body.dm-web-on .dm-poster.is-clicked{border-color:rgba(251,146,60,.82);transition-duration:.08s}
+body.dm-web-on .dm-poster.is-clicked .dm-poster-scrim{opacity:.78;transition-duration:.08s}
+body.dm-web-on .dm-poster.is-clicked .dm-poster-go{background:var(--ora-fill);border-color:var(--ora-fill);color:#fff;transition-duration:.08s}
+:root[data-theme="light"] .dm-poster{border-color:rgba(15,23,42,.10);box-shadow:0 14px 30px rgba(15,23,42,.10)}
+@media(min-width:760px){.dm-poster{flex:0 0 296px;height:372px}}
+.dm-poster-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.dm-poster-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,10,18,.34) 0%,rgba(6,10,18,.08) 38%,rgba(6,10,18,.74) 70%,rgba(6,10,18,.96) 100%);transition:opacity .12s ease}
+.dm-poster-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 14px 0}
+.dm-poster-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(7,11,20,.78);border:1px solid rgba(255,255,255,.16);font-size:11.5px;font-weight:700;color:#F8FAFC;white-space:nowrap}
+.dm-poster-dot{width:6px;height:6px;border-radius:50%;background:#4ADE80}
+.dm-poster-go{width:34px;height:34px;border-radius:50%;background:rgba(7,11,20,.76);border:1px solid rgba(255,255,255,.18);color:#F8FAFC;display:inline-grid;place-items:center;transition:background-color .16s ease,border-color .16s ease,transform .16s var(--ease)}
+.dm-poster-bot{position:relative;z-index:2;padding:0 18px 18px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.dm-poster-num{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.08em;color:#FDBA74}
+.dm-poster-bot h3{margin:0;font-family:var(--font-disp);font-size:20px;font-weight:800;line-height:1.18;letter-spacing:-.02em;color:#FFFFFF;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dm-poster-addr{font-size:12.5px;color:#CBD5E1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-poster-dishes{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.dm-poster-dish{padding:3px 9px;border-radius:999px;background:rgba(7,11,20,.68);border:1px solid rgba(255,255,255,.16);font-size:11.5px;font-weight:600;color:#F1F5F9;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.dm-reel-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:10px}
+.dm-reel-dots{display:inline-flex;align-items:center;gap:6px}
+body.dm-web-on .dm-reel-dot{width:7px;height:7px;min-height:7px;padding:0;border:0;border-radius:999px;background:var(--w-bdr-strong);cursor:pointer;transition:width .2s var(--ease),background-color .2s ease;position:relative}
+body.dm-web-on .dm-reel-dot::after{content:'';position:absolute;inset:-10px -4px}
+body.dm-web-on .dm-reel-dot.on{width:22px;background:linear-gradient(90deg,var(--ora-fill),var(--acc-fill))}
+body.dm-web-on .dm-reel-dot:active{transform:none}
+.dm-reel-hint{font-size:12.5px;color:var(--w-mut);font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+body.dm-web-on .dm-phone-foot-btn,body.dm-web-on a.dm-phone-foot-btn{background:none;border:0;padding:6px 8px;margin:-6px -8px;min-height:36px;color:var(--ora-ink);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px;text-decoration:none;border-radius:8px}
+body.dm-web-on .dm-phone-foot-btn:hover,body.dm-web-on a.dm-phone-foot-btn:hover{text-decoration:underline;filter:none}
 
 /* Sections — tonal visual rhythm instead of hard divider lines */
 .dm-sec{padding:60px 0;scroll-margin-top:0}
@@ -232,14 +284,111 @@ body.dm-web-on .dm-links a.is-active{color:var(--w-ink);background:var(--w-surf2
 /* Steps */
 .dm-stepnum{font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--ora)}
 
-/* Live Coverage Checker */
-.dm-est{background:var(--w-surf);border:1px solid var(--w-bdr);border-radius:20px;padding:22px;display:grid;grid-template-columns:1fr;gap:20px;align-items:center}
-@media(min-width:860px){.dm-est{grid-template-columns:1.1fr .9fr;padding:28px}}
-.dm-spots{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.dm-spot{background:var(--w-bg);color:var(--w-ink);border:1px solid var(--w-bdr);border-radius:10px;padding:8px 13px;min-height:38px;font-size:13px;font-weight:600}
-.dm-spot.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.dm-est-res{background:var(--w-bg);border:1px solid var(--w-bdr);border-radius:16px;padding:18px}
-.dm-soon-row{display:flex;flex-direction:column;gap:8px;padding:10px 0 0;font-size:13px;color:var(--w-mut)}
+/* Coverage & Delivery Fees — Cardless Formula Lockup + Animated Motorcycle Stops */
+.dm-cov-split{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+@media(min-width:880px){.dm-cov-split{grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:48px}}
+.dm-cov-copy{display:flex;flex-direction:column;gap:22px;min-width:0}
+.dm-cov-copy .dm-sec-hd{margin:0}
+.dm-formula{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px 22px;padding:6px 0 10px;font-variant-numeric:tabular-nums}
+.dm-formula-part{display:flex;flex-direction:column;gap:4px}
+.dm-formula-val{font-family:var(--font-disp);font-size:clamp(34px,4.5vw,50px);font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--w-ink)}
+.dm-formula-val.ora{color:var(--ora-ink)}
+.dm-formula-lbl{font-size:13.5px;font-weight:600;color:var(--w-mut)}
+.dm-formula-plus{font-family:var(--font-disp);font-size:clamp(24px,3vw,34px);font-weight:700;color:var(--w-mut);line-height:1;padding-bottom:22px}
+.dm-cov-points{display:flex;flex-direction:column;gap:10px}
+.dm-cov-pt{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;color:var(--w-mut);line-height:1.55}
+.dm-cov-pt b{color:var(--w-ink);font-weight:700}
+.dm-cov-pt svg{flex:none;margin-top:3px;color:var(--acc-ink)}
+.dm-cov-pt.ora svg{color:var(--ora-ink)}
+.dm-ride-viz{--ride-dur:9s;width:100%;max-width:500px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.dm-ride-hud{display:grid;align-items:center;min-height:46px;padding:0 8px}
+.dm-ride-state{grid-area:1/1;display:flex;align-items:baseline;justify-content:space-between;gap:12px;opacity:0;transform:translateY(6px)}
+.dm-ride-state-l{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dm-ride-price{font-family:var(--font-disp);font-size:clamp(30px,3.6vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;color:var(--w-ink)}
+.dm-ride-price.ora{color:var(--ora-ink)}
+.dm-ride-delta{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-family:var(--font-mono);font-size:11.5px;font-weight:700;background:var(--acc-tint);border:1px solid var(--acc-bdr);color:var(--acc-ink)}
+.dm-ride-delta.ora{background:var(--ora-tint);border-color:var(--ora-bdr);color:var(--ora-ink)}
+.dm-ride-km{font-family:var(--font-mono);font-size:12.5px;font-weight:700;color:var(--w-mut)}
+.dm-ride-state.s1{animation:dmFareS1 var(--ride-dur) ease-out infinite}
+.dm-ride-state.s2{animation:dmFareS2 var(--ride-dur) ease-out infinite}
+.dm-ride-state.s3{animation:dmFareS3 var(--ride-dur) ease-out infinite}
+.dm-ride-svg{width:100%;height:auto;display:block;overflow:visible}
+.dm-ride-sky{fill:rgba(44,72,118,.26)}
+html[data-theme="light"] .dm-ride-sky{fill:#E4ECF8;opacity:.8}
+.dm-ride-road{stroke:var(--w-bdr-strong);stroke-width:3;stroke-linecap:round}
+.dm-ride-dash{stroke:var(--w-bdr);stroke-width:1.4;stroke-dasharray:6 7;stroke-linecap:round}
+.dm-ride-prog{fill:none;stroke:url(#dmRideGrad);stroke-width:4;stroke-linecap:round;stroke-dasharray:378;stroke-dashoffset:378;animation:dmRideProg var(--ride-dur) cubic-bezier(.42,0,.2,1) infinite}
+.dm-ride-moto{animation:dmRideMoto var(--ride-dur) cubic-bezier(.42,0,.2,1) infinite}
+.dm-ride-moto-bob{animation:dmRideBob var(--ride-dur) linear infinite}
+.dm-ride-pop{opacity:0;font-family:var(--font-mono);font-size:11px;font-weight:800}
+.dm-ride-pop.p1{fill:var(--ora-ink);animation:dmStopPop1 var(--ride-dur) ease-out infinite}
+.dm-ride-pop.p2{fill:var(--acc-ink);animation:dmStopPop2 var(--ride-dur) ease-out infinite}
+.dm-ride-pop.p3{fill:var(--ok);animation:dmStopPop3 var(--ride-dur) ease-out infinite}
+.dm-ride-ping{fill:none;stroke-width:2;opacity:0}
+.dm-ride-ping.p1{stroke:var(--ora-ink);transform-origin:172px 128px;animation:dmStopPing1 var(--ride-dur) ease-out infinite}
+.dm-ride-ping.p2{stroke:var(--acc-ink);transform-origin:298px 128px;animation:dmStopPing2 var(--ride-dur) ease-out infinite}
+.dm-ride-ping.p3{stroke:var(--ok);transform-origin:424px 128px;animation:dmStopPing3 var(--ride-dur) ease-out infinite}
+.dm-ride-dot{fill:var(--w-bg);stroke-width:2.4}
+.dm-ride-stop-km{font-family:var(--font-mono);font-size:11.5px;font-weight:700;fill:var(--w-mut)}
+.dm-ride-stop-fee{font-family:var(--font-disp);font-size:13px;font-weight:800;fill:var(--w-ink);opacity:.55}
+.dm-ride-stop-fee.f1{fill:var(--ora-ink);animation:dmFeeLit1 var(--ride-dur) linear infinite}
+.dm-ride-stop-fee.f2{animation:dmFeeLit2 var(--ride-dur) linear infinite}
+.dm-ride-stop-fee.f3{animation:dmFeeLit3 var(--ride-dur) linear infinite}
+@keyframes dmRideMoto{
+  0%,6%{transform:translateX(0);opacity:1}
+  21%,36%{transform:translateX(126px);opacity:1}
+  51%,66%{transform:translateX(252px);opacity:1}
+  80%,93%{transform:translateX(378px);opacity:1}
+  97%{transform:translateX(378px);opacity:0}
+  98%{transform:translateX(0);opacity:0}
+  100%{transform:translateX(0);opacity:1}
+}
+@keyframes dmRideBob{
+  0%,6%,21%,36%,51%,66%,80%,100%{transform:translateY(0)}
+  10%,14%,18%,40%,44%,48%,70%,74%,78%{transform:translateY(-1.6px)}
+  12%,16%,42%,46%,72%,76%{transform:translateY(.5px)}
+}
+@keyframes dmRideProg{
+  0%,6%{stroke-dashoffset:378;opacity:1}
+  21%,36%{stroke-dashoffset:252;opacity:1}
+  51%,66%{stroke-dashoffset:126;opacity:1}
+  80%,93%{stroke-dashoffset:0;opacity:1}
+  97%{stroke-dashoffset:0;opacity:0}
+  98%{stroke-dashoffset:378;opacity:0}
+  100%{stroke-dashoffset:378;opacity:1}
+}
+@keyframes dmFareS1{
+  0%,4%{opacity:1;transform:translateY(0)}
+  47%{opacity:1;transform:translateY(0)}
+  50%,97%{opacity:0;transform:translateY(-5px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+@keyframes dmFareS2{
+  0%,48%{opacity:0;transform:translateY(6px)}
+  51%,77%{opacity:1;transform:translateY(0)}
+  80%,100%{opacity:0;transform:translateY(-5px)}
+}
+@keyframes dmFareS3{
+  0%,78%{opacity:0;transform:translateY(6px)}
+  81%,94%{opacity:1;transform:translateY(0)}
+  97%,100%{opacity:0;transform:translateY(-5px)}
+}
+@keyframes dmStopPing1{0%,20%{transform:scale(.45);opacity:0}22%{transform:scale(.6);opacity:.9}34%,100%{transform:scale(2.1);opacity:0}}
+@keyframes dmStopPing2{0%,50%{transform:scale(.45);opacity:0}52%{transform:scale(.6);opacity:.9}64%,100%{transform:scale(2.1);opacity:0}}
+@keyframes dmStopPing3{0%,79%{transform:scale(.45);opacity:0}81%{transform:scale(.6);opacity:.9}93%,100%{transform:scale(2.1);opacity:0}}
+@keyframes dmStopPop1{0%,20%{opacity:0;transform:translateY(5px)}24%,34%{opacity:1;transform:translateY(-6px)}38%,100%{opacity:0;transform:translateY(-12px)}}
+@keyframes dmStopPop2{0%,50%{opacity:0;transform:translateY(5px)}54%,64%{opacity:1;transform:translateY(-6px)}68%,100%{opacity:0;transform:translateY(-12px)}}
+@keyframes dmStopPop3{0%,79%{opacity:0;transform:translateY(5px)}83%,93%{opacity:1;transform:translateY(-6px)}96%,100%{opacity:0;transform:translateY(-12px)}}
+@keyframes dmFeeLit1{0%,19%{opacity:.45}22%,94%{opacity:1}97%,100%{opacity:.45}}
+@keyframes dmFeeLit2{0%,49%{opacity:.45}52%,94%{opacity:1}97%,100%{opacity:.45}}
+@keyframes dmFeeLit3{0%,78%{opacity:.45}81%,94%{opacity:1}97%,100%{opacity:.45}}
+@media(max-width:720px){
+  .dm-cov-split{gap:20px}
+  .dm-formula{gap:10px 16px;padding:14px 0}
+  .dm-formula-plus{padding-bottom:20px}
+  .dm-ride-viz{max-width:100%}
+  .dm-ride-hud{padding:0}
+}
 .dm-soon-list{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
 .dm-soon-chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:8px;background:linear-gradient(135deg,rgba(25,113,229,.11),rgba(232,113,18,.10));border:1px dashed var(--acc-bdr);color:var(--w-ink);font-size:12.5px;font-weight:700;letter-spacing:.01em;user-select:none;-webkit-user-select:none;pointer-events:none}
 .dm-soon-chip.lvl-1{filter:blur(.8px);opacity:.95}
@@ -457,20 +606,6 @@ body.dm-web-on a.dm-dev-link:hover{color:var(--ora-ink)!important}
     ];
     return `<div class="dm-socials">${items.map(([lbl, href, svg]) =>
       `<a class="dm-soc" href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(lbl)}" title="${esc(lbl)}">${svg}</a>`
-    ).join('')}</div>`;
-  }
-
-  function quickSocialsHeroHtml() {
-    const pills = [
-      ['Instagram', SOCIAL.instagram, SOC_ICO.instagram, true],
-      ['Telegram', SOCIAL.telegramChannel, SOC_ICO.telegram, true],
-      ['X (@Godeliveryet)', SOCIAL.twitter, SOC_ICO.twitter, true],
-      ['TikTok', SOCIAL.tiktok, SOC_ICO.tiktok, true],
-      [SOCIAL.email, 'mailto:' + SOCIAL.email, ico('mail', 15, 'si m0'), false],
-      [SOCIAL.phones[0], 'tel:' + SOCIAL.phones[0], ico('headphones', 15, 'si m0'), false]
-    ];
-    return `<div class="dm-hero-soc" aria-label="${esc(T('Quick Contact & Socials', 'ፈጣን መገኛና ማህበራዊ ገጾች'))}">${pills.map(([lbl, href, svg, ext]) =>
-      `<a class="dm-soc-pill" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${svg}<span>${esc(lbl)}</span></a>`
     ).join('')}</div>`;
   }
 
@@ -776,116 +911,446 @@ body.dm-web-on a.dm-dev-link:hover{color:var(--ora-ink)!important}
     return 2 * R * Math.asin(Math.sqrt(x));
   }
 
-  function renderPhonePreview() {
-    const all = S.merchants || [];
-    const cat = S.landCat || 'All';
-    const shown = (cat === 'All' ? all : all.filter(m => m.vertical === cat)).slice(0, 3);
-    const cats = [
-      ['All', T('All', 'ሁሉም')],
-      ['Food', T('Food', 'ምግብ')],
-      ['Grocery', T('Grocery', 'ግሮሰሪ')],
-      ['Local Retail', T('Retail', 'ሱቆች')],
-      ['Construction Material', T('Tools', 'መሳሪያ')]
-    ];
-    const fallback = [
-      { id: 0, name: 'Success Restaurant', vertical: 'Food', address: T('Main Square, Durame', 'ዋና አደባባይ፣ ዱራሜ') },
-      { id: 0, name: 'Best Juice', vertical: 'Food', address: T('Commercial Street, Durame', 'ንግድ መንገድ፣ ዱራሜ') },
-      { id: 0, name: 'Wow Restaurant', vertical: 'Food', address: T('Stadium Road, Durame', 'ስታዲየም መንገድ፣ ዱራሜ') }
-    ];
-    const rows = cat === 'All' ? (shown.length ? shown : fallback) : shown;
+  function getRouteState() {
+    const spots = getLandSpots();
+    const idx = (typeof S.landSpot === 'number' && spots[S.landSpot]) ? S.landSpot : 0;
+    const gps = S.landEstGps;
+    const spot = spots[idx];
+    const pt = gps
+      ? { id: 'gps', name: T('Your GPS', 'GPS ቦታዎ'), fullName: T('Your GPS Location', 'አሁን ያሉበት ቦታ'), lat: gps.lat, lon: gps.lon }
+      : { id: spot.id || String(idx), name: spotLabel(spot), fullName: spotLabel(spot), lat: spot.lat, lon: spot.lon };
+    const distCenter = havKm(7.2333, 37.9000, pt.lat, pt.lon);
+    const sampleShop = (S.merchants && S.merchants.find(m => m.lat != null && m.lon != null)) || { lat: 7.2333, lon: 37.9000 };
+    const dKm = havKm(sampleShop.lat, sampleShop.lon, pt.lat, pt.lon);
+    const inZone = gps && gps.res ? gps.res.status === 'LIVE' : (distCenter <= 10 && dKm <= 10);
+    const estFee = 30 + Math.ceil(Math.max(0, dKm - 1)) * 10;
+    const etaMin = Math.max(12, Math.min(35, Math.round(12 + dKm * 4.5)));
+    return { spots, idx, gps, pt, distCenter, dKm, inZone, estFee, etaMin };
+  }
 
-    return `<div class="dm-phone">
-      <div class="dm-phone-top">
-        <div>
-          <div class="dm-phone-title">${esc(webBrand())}</div>
-          <div class="dm-phone-loc">${ico('pin', 12, 'si m0')} ${esc(T('Durame · Starting ETB 30', 'ዱራሜ · መነሻ 30 ብር'))}</div>
-        </div>
-        <button type="button" class="dm-pcat on" onclick="observeDurame()">${esc(T('Explore Shops', 'ሱቆችን ይዩ'))}</button>
+  function renderHeroPreview(botHref, botUser, route) {
+    const r = route || getRouteState();
+    const pickup = { x: 118, y: 244, label: T('Main Square', 'ዋና አደባባይ') };
+    const routes = {
+      circle: {
+        x: 320, y: 148, sx: 230, sy: 186,
+        d: 'M 118 244 L 222 238 Q 238 237 238 220 L 238 164 Q 238 148 256 148 L 320 148'
+      },
+      downtown: {
+        x: 248, y: 232, sx: 188, sy: 240,
+        d: 'M 118 244 L 214 238 Q 234 237 248 232'
+      },
+      german: {
+        x: 396, y: 236, sx: 274, sy: 234,
+        d: 'M 118 244 L 248 236 Q 320 232 396 236'
+      },
+      hospital: {
+        x: 224, y: 92, sx: 152, sy: 142,
+        d: 'M 118 244 L 122 146 Q 123 114 152 106 L 224 92'
+      },
+      gps: {
+        x: 386, y: 112, sx: 274, sy: 148,
+        d: 'M 118 244 L 222 238 Q 238 237 238 220 L 238 164 Q 238 148 256 148 L 320 148 Q 354 148 386 112'
+      }
+    };
+    const activeKey = r.gps ? 'gps' : (routes[r.pt.id] ? r.pt.id : 'circle');
+    const dest = routes[activeKey];
+    const mapAria = T(
+      `Interactive Durame delivery map showing simulated route from Main Square to ${r.pt.name}`,
+      `በዱራሜ ከዋና አደባባይ ወደ ${r.pt.name} የማድረሻ መስመር እይታ`
+    );
+
+    const spotNodesHtml = r.spots.map((sp, i) => {
+      const n = routes[sp.id];
+      if (!n) return '';
+      const isAct = !r.gps && r.idx === i;
+      const lbl = spotLabel(sp);
+      const pillW = Math.max(62, Math.round(lbl.length * 7.6 + 22));
+      const pillH = 22;
+      const above = sp.id === 'hospital';
+      const pillY = above ? (n.y - 36) : (n.y + 14);
+      const txtY = pillY + 15;
+      const nodeAria = T(`Preview delivery route to ${lbl}`, `ወደ ${lbl} የማድረሻ መስመር ይመልከቱ`);
+      return `<g class="dm-map-node${isAct ? ' on' : ''}" role="button" tabindex="0" aria-pressed="${isAct}" aria-label="${esc(nodeAria)}" onclick="landPickSpot(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();landPickSpot(${i})}">
+        <circle cx="${n.x}" cy="${n.y}" r="24" fill="transparent"/>
+        <rect class="dm-mn-pill" x="${n.x - pillW / 2}" y="${pillY}" width="${pillW}" height="${pillH}" rx="11"/>
+        <text class="dm-mn-txt" x="${n.x}" y="${txtY}" text-anchor="middle" font-size="11.5" font-weight="${isAct ? '800' : '600'}" font-family="var(--font-ui)">${esc(lbl)}</text>
+        ${isAct
+          ? `<circle cx="${n.x}" cy="${n.y}" r="8.5" fill="var(--ok)" stroke="var(--w-surf)" stroke-width="2.5"/><circle cx="${n.x}" cy="${n.y}" r="2.8" fill="#fff"/>`
+          : `<circle class="dm-mn-pin" cx="${n.x}" cy="${n.y}" r="5.5" fill="var(--w-surf)" stroke="var(--acc-ink)" stroke-width="2"/>`}
+      </g>`;
+    }).join('');
+
+    const riderIcon = `<circle r="15" fill="var(--w-surf)" stroke="var(--acc-fill)" stroke-width="2.2"/>
+      <g transform="translate(-8.5,-8.5) scale(0.71)" fill="none" stroke="var(--acc-ink)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8.5 17h4l3-7h-4l-2 4H6M14.5 7h3l1 3"/>
+      </g>`;
+
+    return `<div class="dm-route-stage" aria-live="polite">
+      <div class="dm-rc-map">
+        <svg viewBox="0 0 520 348" role="group" aria-label="${esc(mapAria)}">
+
+          <!-- Subtle cartographic grid -->
+          <g stroke="var(--w-map-grid)" stroke-width="1">
+            <path d="M 60 0 V 348 M 180 0 V 348 M 300 0 V 348 M 420 0 V 348"/>
+            <path d="M 0 60 H 520 M 0 180 H 520 M 0 300 H 520"/>
+          </g>
+
+          <!-- Green park / open space patches -->
+          <g fill="var(--w-map-park)">
+            <rect x="262" y="42" width="84" height="54" rx="18"/>
+            <rect x="52" y="152" width="46" height="58" rx="14"/>
+          </g>
+
+          <!-- Urban neighborhood blocks -->
+          <g fill="var(--w-map-blk)">
+            <rect x="34" y="44" width="66" height="44" rx="10"/>
+            <rect x="142" y="28" width="64" height="40" rx="10"/>
+            <rect x="374" y="34" width="94" height="46" rx="10"/>
+            <rect x="144" y="122" width="70" height="38" rx="10"/>
+            <rect x="144" y="176" width="70" height="44" rx="10"/>
+            <rect x="264" y="176" width="62" height="40" rx="10"/>
+            <rect x="364" y="168" width="96" height="48" rx="10"/>
+            <rect x="44" y="268" width="58" height="46" rx="10"/>
+            <rect x="146" y="264" width="82" height="44" rx="10"/>
+            <rect x="268" y="262" width="92" height="44" rx="10"/>
+            <rect x="384" y="264" width="88" height="44" rx="10"/>
+          </g>
+
+          <!-- Secondary roads -->
+          <g fill="none" stroke="var(--w-map-road)" stroke-linecap="round">
+            <path d="M 0 106 Q 140 94 280 104 T 520 112" stroke-width="6"/>
+            <path d="M 320 0 L 318 348" stroke-width="6"/>
+            <path d="M 238 0 L 238 348" stroke-width="7"/>
+            <path d="M 418 0 L 416 348" stroke-width="5"/>
+          </g>
+
+          <!-- Main arterial roads & Durame Circle roundabout -->
+          <g fill="none" stroke-linecap="round">
+            <path d="M 0 248 Q 160 236 300 234 T 520 242" stroke="var(--w-map-road)" stroke-width="10"/>
+            <path d="M 122 0 L 118 348" stroke="var(--w-map-road)" stroke-width="9"/>
+            <path d="M 0 148 L 520 148" stroke="var(--w-map-road)" stroke-width="8"/>
+            <circle cx="320" cy="148" r="18" fill="var(--w-map-bg)" stroke="var(--w-map-road)" stroke-width="7"/>
+            <circle cx="320" cy="148" r="18" stroke="var(--w-map-main)" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <path d="M 0 248 Q 160 236 300 234 T 520 242" stroke="var(--w-map-main)" stroke-width="1.2" stroke-dasharray="6 7"/>
+            <path d="M 122 0 L 118 348" stroke="var(--w-map-main)" stroke-width="1.2" stroke-dasharray="6 7"/>
+          </g>
+
+          <!-- Animated simulated route -->
+          <g pointer-events="none">
+            <path d="${dest.d}" fill="none" stroke="var(--acc-fill)" stroke-opacity=".22" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="dm-route-flow" d="${dest.d}" fill="none" stroke="var(--acc-fill)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 10"/>
+          </g>
+
+          <!-- Pickup marker (Main Square kitchen) -->
+          <g pointer-events="none">
+            <circle cx="${pickup.x}" cy="${pickup.y}" r="8.5" fill="var(--ora-fill)" stroke="var(--w-surf)" stroke-width="2.5"/>
+            <circle cx="${pickup.x}" cy="${pickup.y}" r="2.8" fill="#fff"/>
+            <text x="${pickup.x}" y="${pickup.y + 24}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ora-ink)" font-family="var(--font-ui)">${esc(pickup.label)}</text>
+          </g>
+
+          <!-- Interactive neighborhood pins & labels -->
+          ${spotNodesHtml}
+          ${r.gps ? `<g pointer-events="none"><circle cx="${dest.x}" cy="${dest.y}" r="8.5" fill="var(--ok)" stroke="var(--w-surf)" stroke-width="2.5"/><circle cx="${dest.x}" cy="${dest.y}" r="2.8" fill="#fff"/><text x="${dest.x}" y="${dest.y + 24}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--w-ink)" font-family="var(--font-ui)">${esc(r.pt.name)}</text></g>` : ''}
+
+          <!-- Gliding simulated courier -->
+          <g class="dm-rider-anim" pointer-events="none">
+            ${riderIcon}
+            <animateMotion path="${dest.d}" dur="5.2s" repeatCount="indefinite" calcMode="spline" keyPoints="0;1;1" keyTimes="0;0.82;1" keySplines="0.4 0 0.2 1; 0 0 1 1"/>
+          </g>
+          <g class="dm-rider-static" transform="translate(${dest.sx}, ${dest.sy})" pointer-events="none">
+            ${riderIcon}
+          </g>
+        </svg>
       </div>
-      <div class="dm-phone-cats">
-        ${cats.map(([k, lbl]) => `<button type="button" class="dm-pcat ${cat === k ? 'on' : ''}" onclick="landSetCat('${k}')">${esc(lbl)}</button>`).join('')}
-      </div>
-      <div class="dm-phone-banner">
-        <span class="dm-phone-tag">${esc(T('DURAME LIVE', 'በዱራሜ ስራ ላይ'))}</span>
-        <b>${esc(T('Delivery from ETB 30', 'ከ30 ብር ጀምሮ ፈጣን ማድረስ'))}</b>
-        <span>${esc(T('8 local restaurants & pastry spots live now', '8 የዱራሜ ምግብና ኬክ ቤቶች አሁን ዝግጁ ናቸው'))}</span>
-      </div>
-      <div class="dm-phone-list">
-        ${rows.length ? rows.map(m => {
-          const im = typeof shopImg === 'function' ? shopImg(m) : '';
-          const act = m.id ? `landOpenShop(${m.id})` : 'observeDurame()';
-          return `<button type="button" class="dm-pshop" onclick="${act}">
-            <span class="dm-pshop-img">${im ? `<img src="${esc(im)}" alt="${esc(m.name)}" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ico('utensils', 18)}</span>
-            <span class="dm-pshop-tx">
-              <b>${esc(m.name)}</b>
-              <span>${esc(L(m.vertical))}${m.address ? ' · ' + esc(m.address) : ''}</span>
-            </span>
-            <span class="dm-pshop-go">${esc(T('View', 'ይዩ'))}</span>
-          </button>`;
-        }).join('') : `<div class="dm-pshop" style="cursor:default">
-            <span class="dm-pshop-img">${ico('briefcase', 18)}</span>
-            <span class="dm-pshop-tx">
-              <b>${esc(L(cat))}</b>
-              <span>${esc(T('No shops listed here yet — partners onboarding soon', 'እዚህ ምድብ ውስጥ ሱቆች በቅርቡ ይጨመራሉ'))}</span>
-            </span>
-          </div>`}
+
+      <div class="dm-route-bar">
+        ${botHref
+          ? `<button type="button" class="dm-phone-foot-btn" data-href="${esc(botHref)}" onclick="openTgSheet(this.dataset.href)">${ico('send', 13, 'si m0')} @${esc(botUser)}</button>`
+          : `<a class="dm-phone-foot-btn" href="${esc(SOCIAL.telegramChannel)}" target="_blank" rel="noopener noreferrer">${ico('send', 13, 'si m0')} @${esc(botUser)}</a>`}
       </div>
     </div>`;
   }
 
-  function renderCoverageChecker() {
-    const spots = getLandSpots();
-    const idx = (typeof S.landSpot === 'number' && spots[S.landSpot]) ? S.landSpot : 0;
-    const gps = S.landEstGps;
-    const pt = gps
-      ? { name: T('Your GPS Location', 'አሁን ያሉበት ቦታ'), lat: gps.lat, lon: gps.lon }
-      : { name: spotLabel(spots[idx]), lat: spots[idx].lat, lon: spots[idx].lon };
-    const distCenter = havKm(7.2333, 37.9000, pt.lat, pt.lon);
-    const sampleShop = (S.merchants && S.merchants.find(m => m.lat != null && m.lon != null)) || { lat: 7.2360, lon: 37.9020 };
-    const dKm = havKm(sampleShop.lat, sampleShop.lon, pt.lat, pt.lon);
-    const inZone = gps && gps.res ? gps.res.status === 'LIVE' : (distCenter <= 10 && dKm <= 10);
-    const estFee = 30 + Math.ceil(Math.max(0, dKm - 1)) * 10;
+  let _reelRaf = 0;
+  window.landReelSync = function () {
+    if (_reelRaf) return;
+    _reelRaf = requestAnimationFrame(() => {
+      _reelRaf = 0;
+      const el = document.getElementById('dm-spot-reel');
+      if (!el) return;
+      const cards = el.querySelectorAll('.dm-poster');
+      const total = cards.length || 1;
+      const step = cards[0] ? (cards[0].getBoundingClientRect().width + 16) : 312;
+      const max = Math.max(0, el.scrollWidth - el.clientWidth);
+      const atStart = el.scrollLeft <= 6;
+      const atEnd = max <= 6 || el.scrollLeft >= max - 6;
+      const idx = atEnd ? (total - 1) : Math.max(0, Math.min(total - 1, Math.round(el.scrollLeft / step)));
+      const prev = document.getElementById('dm-reel-prev');
+      const next = document.getElementById('dm-reel-next');
+      if (prev) { prev.classList.toggle('is-hidden', atStart); prev.tabIndex = atStart ? -1 : 0; }
+      if (next) { next.classList.toggle('is-hidden', atEnd); next.tabIndex = atEnd ? -1 : 0; }
+      const dots = document.querySelectorAll('#dm-reel-dots .dm-reel-dot');
+      dots.forEach((d, i) => {
+        const on = i === idx;
+        d.classList.toggle('on', on);
+        d.setAttribute('aria-current', on ? 'true' : 'false');
+      });
+      const pos = document.getElementById('dm-reel-pos');
+      if (pos) pos.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    });
+  };
+  window.landReelTo = function (idx) {
+    const el = document.getElementById('dm-spot-reel');
+    if (!el) return;
+    const cards = el.querySelectorAll('.dm-poster');
+    const step = cards[0] ? (cards[0].getBoundingClientRect().width + 16) : 312;
+    const max = Math.max(0, el.scrollWidth - el.clientWidth);
+    const target = Math.max(0, Math.min(max, idx * step));
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  window.landReelStep = function (dir) {
+    const el = document.getElementById('dm-spot-reel');
+    if (!el) return;
+    const card = el.querySelector('.dm-poster');
+    const step = card ? (card.getBoundingClientRect().width + 16) : 312;
+    const cur = Math.round(el.scrollLeft / step);
+    window.landReelTo(cur + dir);
+  };
+  window.landOpenPoster = function (el, id) {
+    if (!el || el.dataset.opening) return;
+    el.dataset.opening = '1';
+    el.classList.add('is-clicked');
+    setTimeout(() => {
+      el.classList.remove('is-clicked');
+      delete el.dataset.opening;
+      if (id) landOpenShop(id);
+      else observeDurame();
+    }, 120);
+  };
 
-    return `<div class="dm-est" id="dm-coverage">
-      <div>
-        <div class="dm-sec-ey">${esc(T('Check Delivery Coverage & Pricing', 'የማድረሻ ክልልና ዋጋ'))}</div>
-        <h3 style="margin:0 0 8px;font-size:22px;color:var(--w-ink)">${esc(T('Compact Durame coverage starting at ETB 30', 'በዱራሜ ከ30 ብር ጀምሮ ፈጣን ማድረስ'))}</h3>
-        <p style="margin:0;font-size:14px;color:var(--w-mut);line-height:1.6">${esc(T('Durame’s compact ~10 km² urban area (~60k residents) keeps delivery quick: ETB 30 for the first 1 km, then +ETB 10 per extra km.', 'የዱራሜ ~10 ኪ.ሜ² ስፋት (~60 ሺህ ነዋሪ) ፈጣን ማድረስን ያስችላል፦ የመጀመሪያው 1 ኪ.ሜ 30 ብር፣ ለእያንዳንዱ ተጨማሪ ኪ.ሜ +10 ብር።'))}</p>
-        <div class="dm-spots">
-          ${spots.map((s, i) => `<button type="button" class="dm-spot ${!gps && idx === i ? 'on' : ''}" onclick="landPickSpot(${i})">${esc(spotLabel(s))}</button>`).join('')}
-          <button type="button" class="dm-spot ${gps ? 'on' : ''}" onclick="landCheckGps()" ${S.landEstBusy ? 'disabled' : ''}>${ico('pin', 14, 'si m0')} ${esc(S.landEstBusy ? T('Checking…', 'በመፈተሽ ላይ…') : T('Use My GPS', 'ቦታዬን ተጠቀም'))}</button>
+  function renderLiveSpotsSection(allMerchants) {
+    const fallback = [
+      { id: 0, name: 'Success Restaurant', vertical: 'Food', address: T('Main Square, Durame', 'ዋና አደባባይ፣ ዱራሜ'), items: [{ name: 'Burger' }, { name: 'Special Burger' }, { name: 'Pizza Special' }] },
+      { id: 0, name: 'Success Pastry and Bakery', vertical: 'Food', address: T('Main Square, Durame', 'ዋና አደባባይ፣ ዱራሜ'), items: [{ name: 'Bread' }, { name: 'Cookies' }, { name: 'Cake' }] },
+      { id: 0, name: 'Wow Restaurant', vertical: 'Food', address: T('Stadium Road, Durame', 'ስታዲየም መንገድ፣ ዱራሜ'), items: [{ name: 'Pizza Special' }, { name: 'Burger' }, { name: 'Chicken' }] },
+      { id: 0, name: 'Best Juice', vertical: 'Food', address: T('Commercial Street, Durame', 'ንግድ መንገድ፣ ዱራሜ'), items: [{ name: 'Normal Juice' }, { name: 'Spris' }, { name: 'Best Special' }] }
+    ];
+    const pool = (allMerchants && allMerchants.length) ? allMerchants : fallback;
+    const totalCount = (allMerchants && allMerchants.length) ? allMerchants.length : 8;
+    // Interleave merchants by photo URL so adjacent posters never repeat the same image
+    const byImg = new Map();
+    for (const m of pool) {
+      const key = (typeof shopImg === 'function' ? shopImg(m) : '') || ('_' + (m.id || m.name));
+      if (!byImg.has(key)) byImg.set(key, []);
+      byImg.get(key).push(m);
+    }
+    const ordered = [];
+    let hasMore = true;
+    while (hasMore) {
+      hasMore = false;
+      for (const bucket of byImg.values()) {
+        if (bucket.length) { ordered.push(bucket.shift()); hasMore = true; }
+      }
+    }
+
+    return `<section class="dm-sec" id="dm-live-spots" role="region" aria-roledescription="carousel" aria-label="${esc(T('Open spots in Durame', 'በዱራሜ ክፍት የሆኑ ሱቆች'))}">
+      <div class="dm-sec-hd-row">
+        <div class="dm-sec-hd">
+          <div class="dm-sec-ey">${esc(T('Open Now in Durame', 'በዱራሜ አሁን ክፍት'))}</div>
+          <h2>${esc(T(`${totalCount} local spots ready for delivery`, `${totalCount} የዱራሜ ምግብ ቤቶችና ሱቆች ዝግጁ ናቸው`))}</h2>
+          <p>${esc(T('Swipe or browse verified Durame kitchens, bakeries, and juice bars — tap any spot to open its menu.', 'የተረጋገጡ የዱራሜ ምግብ ቤቶችን፣ ኬክ ቤቶችን እና ጁስ ቤቶችን ያስሱ — ሜኑውን ለመክፈት ይጫኑ።'))}</p>
+        </div>
+        <button type="button" class="dm-phone-all" onclick="observeDurame()">${esc(T(`See all ${totalCount} →`, `ሁሉንም ${totalCount} →`))}</button>
+      </div>
+      <div class="dm-reel-wrap">
+        <button type="button" class="dm-reel-nav prev is-hidden" id="dm-reel-prev" tabindex="-1" onclick="landReelStep(-1)" aria-label="${esc(T('Previous shops', 'ቀዳሚ ሱቆች'))}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="dm-reel-nav next" id="dm-reel-next" onclick="landReelStep(1)" aria-label="${esc(T('Next shops', 'ቀጣይ ሱቆች'))}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="dm-reel" id="dm-spot-reel" onscroll="landReelSync()">
+          ${ordered.map((m, i) => {
+            const im = typeof shopImg === 'function' ? shopImg(m) : '';
+            const idArg = m.id ? Number(m.id) : 0;
+            const items = Array.isArray(m.items) ? m.items.filter(it => it && it.available !== false) : [];
+            const dishes = items.slice(0, 2).map(it => it.name).filter(Boolean);
+            const itemCnt = items.length;
+            const num = String(i + 1).padStart(2, '0');
+            return `<button type="button" class="dm-poster" onclick="landOpenPoster(this,${idArg})">
+              ${im ? `<img class="dm-poster-bg" src="${esc(im)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
+              <span class="dm-poster-scrim" aria-hidden="true"></span>
+              <span class="dm-poster-top">
+                <span class="dm-poster-tag"><span class="dm-poster-dot" aria-hidden="true"></span>${esc(itemCnt ? T(`${itemCnt} items`, `${itemCnt} ዓይነቶች`) : T('Open now', 'ክፍት ነው'))}</span>
+                <span class="dm-poster-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+              </span>
+              <span class="dm-poster-bot">
+                <span class="dm-poster-num">${num}</span>
+                <h3>${esc(m.name)}</h3>
+                <span class="dm-poster-addr">${esc(m.address || T('Durame, Ethiopia', 'ዱራሜ፣ ኢትዮጵያ'))}</span>
+                ${dishes.length ? `<span class="dm-poster-dishes">${dishes.map(d => `<span class="dm-poster-dish">${esc(d)}</span>`).join('')}</span>` : ''}
+              </span>
+            </button>`;
+          }).join('')}
         </div>
       </div>
-      <div class="dm-est-res">
-        <div class="row" style="margin-bottom:8px">
-          <b>${esc(pt.name)}</b>
-          <span style="font-size:13px;font-weight:700;color:${inZone ? 'var(--ok)' : 'var(--warn)'}">${esc(inZone ? T('Live Delivery Zone', 'አገልግሎት የሚሰጥበት ክልል') : T('Observe Mode Only', 'ለመመልከት ብቻ'))}</span>
+      <div class="dm-reel-foot">
+        <div class="dm-reel-dots" id="dm-reel-dots" role="tablist" aria-label="${esc(T('Shop slides', 'የሱቆች ዝርዝር'))}">
+          ${ordered.map((m, i) => `<button type="button" class="dm-reel-dot${i === 0 ? ' on' : ''}" onclick="landReelTo(${i})" aria-label="${esc(T(`Show spot ${i + 1}`, `ሱቅ ${i + 1} አሳይ`))}" aria-current="${i === 0 ? 'true' : 'false'}"></button>`).join('')}
         </div>
-        <div class="row" style="padding:6px 0;border-bottom:1px solid var(--w-bdr);font-size:14px">
-          <span style="color:var(--w-mut)">${esc(T('Starting Delivery Fee', 'መነሻ የማድረሻ ዋጋ'))}</span>
-          <b class="mono">${inZone ? `ETB ${estFee} (${esc(T('base 30', 'መነሻ 30'))})` : esc(T('From ETB 30', 'ከ30 ብር'))}</b>
+        <span class="dm-reel-hint" id="dm-reel-pos">01 / ${String(ordered.length).padStart(2, '0')}</span>
+      </div>
+    </section>`;
+  }
+
+  function renderCoverageInfo() {
+    const shopLbl = T('Shop', 'ሱቅ');
+    const km1 = T('1 km', '1 ኪ.ሜ');
+    const km2 = T('2 km', '2 ኪ.ሜ');
+    const km3 = T('3 km', '3 ኪ.ሜ');
+    const f30 = T('ETB 30', '30 ብር');
+    const f40 = T('ETB 40', '40 ብር');
+    const f50 = T('ETB 50', '50 ብር');
+    const baseTag = T('Base rate', 'መነሻ ዋጋ');
+    const plusTag = T('+ETB 10', '+10 ብር');
+    return `<div class="dm-cov-split" id="dm-coverage">
+      <div class="dm-cov-copy">
+        <div class="dm-sec-hd">
+          <div class="dm-sec-ey">${esc(T('Coverage & Delivery Fees', 'የማድረሻ ክልልና ዋጋ'))}</div>
+          <h2>${esc(T('Simple distance-based fees across Durame', 'በርቀት ላይ የተመሰረተ ግልጽ የማድረሻ ዋጋ'))}</h2>
+          <p>${esc(T('Delivery is calculated from the shop to your pin and shown upfront before you confirm.', 'የማድረሻ ዋጋው ከሱቁ እስከ አድራሻዎ ተሰልቶ ከማረጋገጥዎ በፊት በግልጽ ይታያል።'))}</p>
         </div>
-        <div class="row" style="padding:6px 0;border-bottom:1px solid var(--w-bdr);font-size:14px">
-          <span style="color:var(--w-mut)">${esc(T('Distance from Durame Center', 'ከዱራሜ መሃል ያለው ርቀት'))}</span>
-          <b class="mono">${distCenter.toFixed(1)} ${esc(L('km'))}</b>
+        <div class="dm-formula" aria-label="${esc(T('ETB 30 for the first 1 km plus ETB 10 per extra km', 'ለመጀመሪያው 1 ኪ.ሜ 30 ብር እና ለእያንዳንዱ ተጨማሪ ኪ.ሜ 10 ብር'))}">
+          <div class="dm-formula-part">
+            <span class="dm-formula-val ora">${esc(f30)}</span>
+            <span class="dm-formula-lbl">${esc(T('First 1 km', 'የመጀመሪያው 1 ኪ.ሜ'))}</span>
+          </div>
+          <span class="dm-formula-plus" aria-hidden="true">+</span>
+          <div class="dm-formula-part">
+            <span class="dm-formula-val">${esc(T('ETB 10', '10 ብር'))}</span>
+            <span class="dm-formula-lbl">${esc(T('Each extra km', 'እያንዳንዱ ተጨማሪ ኪ.ሜ'))}</span>
+          </div>
         </div>
-        <div class="row" style="padding:6px 0;border-bottom:1px solid var(--w-bdr);font-size:14px">
-          <span style="color:var(--w-mut)">${esc(T('Service Hours', 'የስራ ሰዓት'))}</span>
-          ${inZone
-            ? `<span style="font-size:13px;font-weight:700;color:var(--ok)">${esc(T('Open · 7:30 AM – 10:00 PM', 'ክፍት · 1:30 – 4:00 (ምሽት)'))}</span>`
-            : `<a href="#browse" onclick="observeDurame();return false" style="font-size:13px">${esc(T('Browse Durame shops', 'የዱራሜ ሱቆችን ይዩ'))}</a>`}
+        <div class="dm-cov-points">
+          <div class="dm-cov-pt">${ico('pin', 16, 'si m0')}<span><b>${esc(T('10 km Durame zone:', '10 ኪ.ሜ የዱራሜ ክልል፦'))}</b> ${esc(T('Ordering runs daily 7:30 AM – 10:00 PM across town and nearby areas. Menu browsing stays open anywhere.', 'በየቀኑ ከ1:30 – 4:00 (ምሽት) ትዕዛዝ ይሰራል። ከክልሉ ውጭ ሜኑዎችን ማየት ይቻላል።'))}</span></div>
+          <div class="dm-cov-pt ora">${ico('check', 16, 'si m0')}<span><b>${esc(T('Cash on arrival:', 'ሲደርስ በጥሬ ገንዘብ፦'))}</b> ${esc(T('No subscription fees or hidden markups — pay only after your order arrives.', 'ምንም ወርሃዊ ክፍያ ወይም ድብቅ ጭማሪ የለም — ዕቃው ሲደርስ ብቻ ይክፈሉ።'))}</span></div>
         </div>
-        <div class="dm-soon-row">
-          <span>${esc(T('Upcoming cities', 'በቅርቡ የሚከፈቱ ከተሞች'))}</span>
-          ${soonCitiesHtml(true)}
+      </div>
+      <div class="dm-ride-viz" aria-hidden="true">
+        <div class="dm-ride-hud">
+          <div class="dm-ride-state s1">
+            <div class="dm-ride-state-l">
+              <span class="dm-ride-price ora">${esc(f30)}</span>
+              <span class="dm-ride-delta ora">${esc(baseTag)}</span>
+            </div>
+            <span class="dm-ride-km">${esc(km1)}</span>
+          </div>
+          <div class="dm-ride-state s2">
+            <div class="dm-ride-state-l">
+              <span class="dm-ride-price">${esc(f40)}</span>
+              <span class="dm-ride-delta">${esc(plusTag)}</span>
+            </div>
+            <span class="dm-ride-km">${esc(km2)}</span>
+          </div>
+          <div class="dm-ride-state s3">
+            <div class="dm-ride-state-l">
+              <span class="dm-ride-price">${esc(f50)}</span>
+              <span class="dm-ride-delta">${esc(plusTag)}</span>
+            </div>
+            <span class="dm-ride-km">${esc(km3)}</span>
+          </div>
         </div>
+        <svg class="dm-ride-svg" viewBox="0 54 470 134" fill="none">
+          <defs>
+            <linearGradient id="dmRideGrad" x1="46" y1="0" x2="424" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="var(--ora-fill)"/>
+              <stop offset="34%" stop-color="var(--ora-fill)"/>
+              <stop offset="38%" stop-color="var(--acc-fill)"/>
+              <stop offset="86%" stop-color="var(--acc-fill)"/>
+              <stop offset="100%" stop-color="var(--ok)"/>
+            </linearGradient>
+            <linearGradient id="dmHeadBeam" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="var(--ora-ink)" stop-opacity=".35"/>
+              <stop offset="100%" stop-color="var(--ora-ink)" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Minimal Durame skyline & hills behind the road -->
+          <path class="dm-ride-sky" d="M22 128 Q84 96 154 128 Z"/>
+          <path class="dm-ride-sky" d="M250 128 Q340 88 438 128 Z" opacity=".7"/>
+          <rect class="dm-ride-sky" x="34" y="96" width="24" height="32" rx="3"/>
+          <rect class="dm-ride-sky" x="156" y="102" width="28" height="26" rx="3"/>
+          <rect class="dm-ride-sky" x="190" y="90" width="22" height="38" rx="3"/>
+          <rect class="dm-ride-sky" x="284" y="100" width="28" height="28" rx="3"/>
+          <rect class="dm-ride-sky" x="406" y="94" width="28" height="34" rx="3"/>
+
+          <!-- Road base & dashed lane -->
+          <line class="dm-ride-road" x1="22" y1="128" x2="448" y2="128"/>
+          <line class="dm-ride-dash" x1="30" y1="136" x2="440" y2="136"/>
+
+          <!-- Animated distance progress trail -->
+          <path class="dm-ride-prog" d="M46 128 L424 128"/>
+
+          <!-- Stop pings & floating increment pops -->
+          <circle class="dm-ride-ping p1" cx="172" cy="128" r="9"/>
+          <circle class="dm-ride-ping p2" cx="298" cy="128" r="9"/>
+          <circle class="dm-ride-ping p3" cx="424" cy="128" r="9"/>
+          <text class="dm-ride-pop p1" x="172" y="76" text-anchor="middle">${esc(f30)}</text>
+          <text class="dm-ride-pop p2" x="298" y="76" text-anchor="middle">${esc(plusTag)}</text>
+          <text class="dm-ride-pop p3" x="424" y="76" text-anchor="middle">${esc(plusTag)}</text>
+
+          <!-- 4 Milestone stops on the road -->
+          <circle class="dm-ride-dot" cx="46" cy="128" r="5.5" stroke="var(--ora-ink)"/>
+          <circle cx="46" cy="128" r="2.2" fill="var(--ora-fill)"/>
+          <circle class="dm-ride-dot" cx="172" cy="128" r="5.5" stroke="var(--ora-ink)"/>
+          <circle class="dm-ride-dot" cx="298" cy="128" r="5.5" stroke="var(--acc-ink)"/>
+          <circle class="dm-ride-dot" cx="424" cy="128" r="5.5" stroke="var(--ok)"/>
+
+          <!-- Stop labels below the road -->
+          <text class="dm-ride-stop-km" x="46" y="158" text-anchor="middle">${esc(shopLbl)}</text>
+          <text class="dm-ride-stop-km" x="172" y="158" text-anchor="middle">${esc(km1)}</text>
+          <text class="dm-ride-stop-fee f1" x="172" y="177" text-anchor="middle">${esc(f30)}</text>
+          <text class="dm-ride-stop-km" x="298" y="158" text-anchor="middle">${esc(km2)}</text>
+          <text class="dm-ride-stop-fee f2" x="298" y="177" text-anchor="middle">${esc(f40)}</text>
+          <text class="dm-ride-stop-km" x="424" y="158" text-anchor="middle">${esc(km3)}</text>
+          <text class="dm-ride-stop-fee f3" x="424" y="177" text-anchor="middle">${esc(f50)}</text>
+
+          <!-- Animated side-view delivery motorcycle -->
+          <g transform="translate(46,125)">
+            <g class="dm-ride-moto">
+              <ellipse cx="1" cy="2" rx="22" ry="3.2" fill="var(--w-ink)" opacity=".14"/>
+              <g class="dm-ride-moto-bob">
+                <!-- Soft headlight beam -->
+                <polygon points="20,-18 46,-26 46,-9" fill="url(#dmHeadBeam)"/>
+                <!-- Wheels -->
+                <circle cx="-14" cy="-7" r="7" fill="var(--w-bg)" stroke="var(--w-ink)" stroke-width="2.4"/>
+                <circle cx="-14" cy="-7" r="2.2" fill="var(--w-mut)"/>
+                <circle cx="15" cy="-7" r="7" fill="var(--w-bg)" stroke="var(--w-ink)" stroke-width="2.4"/>
+                <circle cx="15" cy="-7" r="2.2" fill="var(--w-mut)"/>
+                <!-- Chassis & fork -->
+                <path d="M-14 -7 L-3 -7 L7 -17 L15 -7" stroke="var(--acc-fill)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M-14 -14 L2 -14 L10 -22 L16 -22" stroke="var(--w-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Orange insulated delivery box -->
+                <rect x="-24" y="-29" width="15" height="13" rx="3" fill="var(--ora-fill)" stroke="var(--w-bg)" stroke-width="1.4"/>
+                <line x1="-21" y1="-22.5" x2="-12" y2="-22.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
+                <!-- Rider -->
+                <path d="M-4 -15 L2 -26 L12 -22" stroke="var(--w-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="4" cy="-32" r="4.8" fill="var(--acc-fill)" stroke="var(--w-bg)" stroke-width="1.3"/>
+                <path d="M6 -33 L9.5 -32.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+              </g>
+            </g>
+          </g>
+        </svg>
       </div>
     </div>`;
   }
 
   function renderWebsite() {
     ensurePreviewMerchants();
-    const shopCount = (S.merchants && S.merchants.length) ? S.merchants.length : 8;
+    const allMerchants = S.merchants || [];
+    const shopCount = allMerchants.length ? allMerchants.length : 8;
     const botHref = typeof tgBotHref === 'function' ? tgBotHref() : '';
     const botUser = (S.tgBot && S.tgBot.botUsername) || 'GoDeliveryEtBot';
     const faqIdx = typeof S.landFaq === 'number' ? S.landFaq : -1;
@@ -901,9 +1366,49 @@ body.dm-web-on a.dm-dev-link:hover{color:var(--ora-ink)!important}
     const ios = typeof isIosDevice === 'function' && isIosDevice();
     const iosCta = T('App for iOS soon', 'የiOS መተግበሪያ በቅርቡ');
     const heroHeadline = S.lang === 'am'
-      ? `ምግብ፣ አስቤዛ እና <span class="ora">ፈጣን ማድረስ</span> በዱራሜ ወደ በርዎ`
-      : `FOOD, GROCERY &amp; <span class="ora">FAST DELIVERY</span> IN DURAME`;
+      ? `ምግብ እና የዕለት ፍላጎቶች፣ በ<span class="ora">ዱራሜ</span> ወደ በርዎ`
+      : `Food &amp; everyday essentials, delivered across <span class="ora">Durame</span>`;
 
+    const countByVertical = v => {
+      if (allMerchants.length) return allMerchants.filter(m => m.vertical === v).length;
+      return v === 'Food' ? 8 : 0;
+    };
+    const categories = [
+      {
+        key: 'Food',
+        ico: 'utensils',
+        ora: true,
+        title: T('Fresh meals, pastry & juice', 'ትኩስ ምግብ፣ ኬክ እና ጁስ'),
+        desc: T('Burgers, pizza, traditional Ethiopian dishes, bakery cakes, and cold spris from Durame kitchens.', 'በርገር፣ ፒዛ፣ ባህላዊ ምግቦች፣ ትኩስ ኬክና ዳቦ እንዲሁም ቀዝቃዛ ስፕሪስ ከዱራሜ ምግብ ቤቶች።'),
+        ctaLive: T('Browse food', 'ምግብ ይዩ')
+      },
+      {
+        key: 'Grocery',
+        ico: 'cart',
+        ora: false,
+        title: T('Groceries & Staples', 'ግሮሰሪ እና አስቤዛ'),
+        desc: T('Fresh produce, cooking oil, eggs, and everyday household staples delivered from Durame grocers.', 'ትኩስ አትክልት፣ ዘይት፣ እንቁላልና የዕለት አስቤዛ ከዱራሜ ግሮሰሪዎች።'),
+        ctaLive: T('Browse grocery →', 'ግሮሰሪ ይዩ →')
+      },
+      {
+        key: 'Local Retail',
+        ico: 'gift',
+        ora: true,
+        title: T('Retail & Gifts', 'ልዩ ልዩ ሱቆች እና ስጦታ'),
+        desc: T('Neighborhood gifts, everyday accessories, clothing, and local retail shops across town.', 'የስጦታ ዕቃዎች፣ ልዩ ልዩ ቁሳቁሶች እና የሰፈር ሱቆች።'),
+        ctaLive: T('Browse retail →', 'ሱቆችን ይዩ →')
+      },
+      {
+        key: 'Construction Material',
+        ico: 'wrench',
+        ora: false,
+        title: T('Compact Hardware', 'የግንባታ መሳሪያዎች'),
+        desc: T('Motorbike-sized hardware, fasteners, electrical parts, and plumbing essentials.', 'በሞተር የሚጫኑ የግንባታ፣ የኤሌክትሪክ እና የቧንቧ መሳሪያዎች።'),
+        ctaLive: T('Browse hardware →', 'መሳሪያዎችን ይዩ →')
+      }
+    ];
+
+    const route = getRouteState();
     return `
     <a class="dm-skip" href="#dm-main-content">${esc(T('Skip to main content', 'ወደ ዋናው ይዘት እለፍ'))}</a>
     <div class="dm-navwrap" id="dmNavWrap">
@@ -936,35 +1441,35 @@ body.dm-web-on a.dm-dev-link:hover{color:var(--ora-ink)!important}
 
     ${backBtn}
 
-    <div class="dm-sections">
-    <section class="dm-hero" id="top">
-      <div class="dm-hero-copy">
-        <div class="dm-kicker"><span class="dm-kicker-dot" aria-hidden="true"></span>${esc(T('Live across Durame · Kembata Zone, Ethiopia', 'በዱራሜ ስራ ላይ · ከምባታ ዞን፣ ኢትዮጵያ'))}</div>
-        <h1 class="dm-h1">${heroHeadline}</h1>
-        <p class="dm-lead">${esc(T('Order fresh meals, pastries, juices, and neighborhood essentials delivered across Durame starting at ETB 30 — via web, Android app, or Telegram.', 'ትኩስ ምግብ፣ ኬክና ዳቦ፣ ጁስ እና የዕለት ፍላጎቶችን በዱራሜ ከ30 ብር ጀምሮ በድረ-ገጽ፣ በአንድሮይድ መተግበሪያ ወይም በቴሌግራም ይዘዙ።'))}</p>
-        <div class="dm-cta-row">
-          <button type="button" class="dm-btn-pri" onclick="observeDurame()">${esc(T('Browse Shops', 'ሱቆችን ይዩ'))}</button>
-          <button type="button" class="dm-btn-ora" onclick="installApp()">${ico(ios ? 'send' : 'download', 16)} ${esc(ios ? iosCta : T('Download App', 'መተግበሪያ አውርድ'))}</button>
-          <button type="button" class="dm-btn-sec" onclick="goLogin()">${esc(L('Log in'))}</button>
+    <div class="dm-hero-wrap" id="dm-main-content">
+      <section class="dm-hero" id="top">
+        <div class="dm-hero-copy">
+          <h1 class="dm-h1">${heroHeadline}</h1>
+          <p class="dm-lead">${esc(T('Order from local Durame restaurants, bakeries, and shops. Pay cash at your door and follow your rider live on the map.', 'በዱራሜ ካሉ ምግብ ቤቶች፣ ኬክ ቤቶችና ሱቆች ይዘዙ። ሲደርስዎት በጥሬ ገንዘብ ይክፈሉ፤ አድራሽዎንም በካርታ ይከታተሉ።'))}</p>
+          <div class="dm-cta-row">
+            <button type="button" class="dm-btn-pri" onclick="observeDurame()">${esc(T('Browse Shops', 'ሱቆችን ይዩ'))}</button>
+            <button type="button" class="dm-btn-sec" onclick="installApp()">${ico(ios ? 'send' : 'download', 16)} ${esc(ios ? iosCta : T('Download Android App', 'የአንድሮይድ መተግበሪያ'))}</button>
+          </div>
+          <div class="dm-hero-stats" aria-label="${esc(T('Service summary', 'የአገልግሎት ማጠቃለያ'))}">
+            <div class="dm-hstat">
+              <b>${esc(T(`${shopCount} open spots`, `${shopCount} ክፍት ሱቆች`))}</b>
+              <span>${esc(T('Across Durame', 'በመላው ዱራሜ'))}</span>
+            </div>
+            <div class="dm-hstat">
+              <b class="ora">${esc(T('From ETB 30', 'ከ30 ብር'))}</b>
+              <span>${esc(T('ETB 10 per extra km', 'ተጨማሪ ኪ.ሜ 10 ብር'))}</span>
+            </div>
+            <div class="dm-hstat">
+              <b>${esc(T('Pay on arrival', 'ሲደርስ ክፍያ'))}</b>
+              <span>${esc(T('Cash with live tracking', 'ጥሬ ገንዘብ እና ቀጥታ ካርታ'))}</span>
+            </div>
+          </div>
         </div>
-        ${quickSocialsHeroHtml()}
-        <div class="dm-trust">
-          <span>${esc(T('Starting at ETB 30 in Durame', 'በዱራሜ ከ30 ብር ጀምሮ'))}</span>
-          <span aria-hidden="true">·</span>
-          <span>${esc(T('Live GPS rider map', 'ቀጥታ የአድራሽ ካርታ'))}</span>
-          <span aria-hidden="true">·</span>
-          <span><a href="#signup" onclick="goSignup();return false">${esc(L('Create account'))}</a></span>
-        </div>
-      </div>
-      <div class="dm-phone-col">${renderPhonePreview()}</div>
-    </section>
+        <div class="dm-phone-col">${renderHeroPreview(botHref, botUser, route)}</div>
+      </section>
+    </div>
 
-    <section class="dm-band" aria-label="Platform highlights">
-      <div class="dm-band-it"><div class="dm-band-v">${shopCount}</div><div class="dm-band-k">${esc(T('Durame Spots Live', 'የዱራሜ ምግብና ኬክ ቤቶች'))}</div></div>
-      <div class="dm-band-it ora"><div class="dm-band-v">${esc(T('From ETB 30', 'ከ30 ብር'))}</div><div class="dm-band-k">${esc(T('Starting Delivery · First 1 km', 'መነሻ ማድረሻ · የመጀመሪያው 1 ኪ.ሜ'))}</div></div>
-      <div class="dm-band-it"><div class="dm-band-v">~10 ${esc(L('km'))}²</div><div class="dm-band-k">${esc(T('Compact City (~60k Pop.)', 'የዱራሜ ክልል (~60 ሺህ ነዋሪ)'))}</div></div>
-      <div class="dm-band-it ora"><div class="dm-band-v">${esc(T('Pay at Door', 'ሲደርስ ክፍያ'))}</div><div class="dm-band-k">${esc(T('Cash & Verified Digital', 'በጥሬ ገንዘብ ወይም በቴሌብር'))}</div></div>
-    </section>
+    ${renderLiveSpotsSection(allMerchants)}
 
     <section class="dm-sec" id="dm-services">
       <div class="dm-sec-hd">
@@ -999,8 +1504,6 @@ body.dm-web-on a.dm-dev-link:hover{color:var(--ora-ink)!important}
         </button>
       </div>
     </section>
-
-    <section class="dm-sec" id="dm-coverage-sec">${renderCoverageChecker()}</section>
 
     <section class="dm-sec" id="dm-how">
       <div class="dm-sec-hd">
@@ -1291,7 +1794,7 @@ body.dm-web-on a.dm-dev-link:hover{color:var(--ora-ink)!important}
     const base = _vk0();
     if (isWebsiteMode()) {
       const iosTag = typeof isIosDevice === 'function' && isIosDevice() ? 'ios' : 'std';
-      return 'web:' + iosTag + ':' + (S.theme || 'dark') + ':' + (S.gate || '') + ':' + (S.lang || '') + ':' + webBrand() + ':' + (S.landCat || 'All') + ':' + (S.landFaq ?? -1) + ':' + (S.landFaqAll ? 1 : 0) + ':' + (S.landSpot ?? 0) + ':' + (S.landEstBusy ? 1 : 0) + ':' + (S.landSending ? 1 : 0) + ':' + (S.landSentRes ? S.landSentRes.id : 0) + ':' + ((S.merchants || []).length);
+      return 'web:' + iosTag + ':' + (S.theme || 'dark') + ':' + (S.gate || '') + ':' + (S.lang || '') + ':' + webBrand() + ':' + (S.landCat || 'All') + ':' + (S.landFaq ?? -1) + ':' + (S.landFaqAll ? 1 : 0) + ':' + (S.landSpot ?? 0) + ':' + (S.landEstBusy ? 1 : 0) + ':' + ((S.merchants || []).length);
     }
     return base;
   };
