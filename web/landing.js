@@ -135,27 +135,38 @@ body.dm-web-on #app{padding-top:0}
 body.dm-web-on button,body.dm-web-on a{cursor:pointer}
 body.dm-web-on :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--acc-ring);outline-offset:2px}
 
-/* 3-zone Website Top Bar */
-.dm-navwrap{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--w-bdr);margin:0 -20px;padding:0 20px;transform:translateZ(0)}
-html[data-theme="dark"] .dm-navwrap{background:rgba(8,13,24,.90)}
-.dm-nav{max-width:1160px;margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+/* Skip to main content link (WCAG 2.2 keyboard nav) */
+body.dm-web-on a.dm-skip{position:fixed;top:-96px;left:16px;z-index:95;background:var(--acc-fill);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;box-shadow:var(--w-sh);transition:top .14s ease}
+body.dm-web-on a.dm-skip:focus{top:14px;text-decoration:none}
+
+/* Seamless Scroll-Aware Top Bar */
+.dm-navwrap{position:sticky;top:0;z-index:30;background:transparent;border-bottom:1px solid transparent;margin:0 -20px;padding:0 20px;transition:background-color .2s ease,border-color .2s ease;transform:translateZ(0)}
+.dm-navwrap.is-scrolled{background:rgba(248,250,252,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--w-bdr)}
+html[data-theme="dark"] .dm-navwrap.is-scrolled{background:rgba(8,13,24,.84)}
+.dm-nav{max-width:1160px;margin:0 auto;height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;transition:height .2s ease}
+.dm-navwrap.is-scrolled .dm-nav{height:60px}
 .dm-brand-row{display:flex;align-items:center;gap:10px;min-width:0;flex-shrink:0}
-.dm-mmenu{display:inline-grid;place-items:center;width:40px;height:40px;min-height:40px;padding:0;border-radius:10px;background:transparent;color:var(--w-ink);border:1px solid transparent}
-.dm-mmenu:hover{background:var(--w-surf2);filter:none}
-.dm-brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-disp);font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--w-ink);text-decoration:none;white-space:nowrap;flex-shrink:0}
+.dm-mmenu{display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:10px;background:transparent;color:var(--w-ink);border:0;transition:background-color .16s ease}
+.dm-brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-disp);font-weight:800;font-size:17px;letter-spacing:-.02em;color:var(--w-ink);text-decoration:none;white-space:nowrap;flex-shrink:0;padding:4px 0;border-radius:8px}
+body.dm-web-on a.dm-brand{color:var(--w-ink);text-decoration:none}
 .dm-brand.static{cursor:default;user-select:none}
-.dm-brand img{width:30px;height:30px;border-radius:8px;flex:none}
-.dm-links{display:none;align-items:center;gap:22px}
-.dm-links a{font-size:14px;font-weight:600;color:var(--w-mut);text-decoration:none;white-space:nowrap;flex-shrink:0;transition:color .16s ease}
-.dm-links a:hover{color:var(--acc);text-decoration:none}
-.dm-nav-r{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.dm-nav-lang{background:var(--w-surf2);color:var(--w-ink);border:1px solid var(--w-bdr);border-radius:10px;padding:8px 12px;min-height:40px;font-size:13px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.dm-nav-theme{width:40px;padding:0}
-.dm-nav-cta{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 18px;min-height:40px;font-size:14px;font-weight:700;white-space:nowrap;flex-shrink:0;box-shadow:0 6px 18px rgba(25,113,229,.22)}
-.dm-nav-cta:hover{background:var(--acc-h)}
-@media(min-width:960px) and (min-height:541px){.dm-links{display:flex}.dm-mmenu{display:none}}
-@media(max-width:720px){.dm-nav{height:58px;gap:10px}.dm-brand{font-size:17px}.dm-nav-cta{padding:8px 14px;font-size:13px;min-height:36px}.dm-nav-lang{padding:6px 10px;min-height:36px;font-size:12px}.dm-nav-theme{width:36px;padding:0}}
-@media(max-width:560px){.dm-nav-cta{display:none}}
+.dm-brand img{width:29px;height:29px;border-radius:8px;flex:none}
+.dm-links{display:none;align-items:center;gap:4px}
+body.dm-web-on .dm-links a{font-size:13.5px;font-weight:600;color:var(--w-mut);text-decoration:none;white-space:nowrap;flex-shrink:0;padding:8px 12px;border-radius:999px;transition:color .16s ease,background-color .16s ease}
+body.dm-web-on .dm-links a.is-active{color:var(--w-ink);background:var(--w-surf2)}
+.dm-nav-r{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.dm-nav-util{display:none;background:transparent;color:var(--w-mut);border:0;border-radius:9px;padding:0 10px;min-height:38px;min-width:38px;font-size:13px;font-weight:700;white-space:nowrap;align-items:center;justify-content:center;gap:5px;transition:color .16s ease,background-color .16s ease}
+.dm-nav-theme{width:38px;padding:0}
+.dm-nav-sep{display:none;width:1px;height:18px;background:var(--w-bdr-strong);margin:0 4px}
+.dm-nav-login{display:none;background:transparent;color:var(--w-ink);border:0;border-radius:9px;padding:8px 12px;min-height:38px;font-size:13.5px;font-weight:700;white-space:nowrap;align-items:center;transition:background-color .16s ease}
+.dm-nav-cta{background:var(--acc-fill);color:#fff;border:0;border-radius:999px;padding:0 18px;min-height:38px;font-size:13.5px;font-weight:700;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(29,99,216,.22);transition:background-color .16s ease}
+@media(hover:hover) and (pointer:fine){
+  body.dm-web-on .dm-links a:hover{color:var(--w-ink);background:var(--w-surf2);text-decoration:none}
+  .dm-nav-util:hover,.dm-nav-login:hover,.dm-mmenu:hover{color:var(--w-ink);background:var(--w-surf2);filter:none}
+  .dm-nav-cta:hover{background:var(--acc-fill-h);filter:none}
+}
+@media(min-width:1020px) and (min-height:541px){.dm-links{display:flex}.dm-nav-util,.dm-nav-login{display:inline-flex}.dm-nav-sep{display:block}.dm-mmenu{display:none}}
+@media(max-width:720px){.dm-nav{height:60px;gap:8px}.dm-navwrap.is-scrolled .dm-nav{height:58px}.dm-brand{font-size:16px}.dm-nav-cta{padding:0 15px;font-size:13px;min-height:38px}}
 
 /* Hero Section */
 .dm-hero{display:grid;grid-template-columns:1fr;gap:30px;align-items:stretch;padding:32px 0 40px}
@@ -305,28 +316,20 @@ html[data-theme="dark"] .dm-footer .dm-soc{background:var(--w-surf);color:var(--
 body.dm-web-on a.dm-dev-link{color:var(--acc-ink)!important;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:6px 4px;display:inline-flex;align-items:center;min-height:36px}
 body.dm-web-on a.dm-dev-link:hover{color:var(--ora-ink)!important}
 
-/* Centered Mobile Website Menu Overlay (scroll isolated from background) */
-.dm-webmenu{position:fixed;inset:0;z-index:80;background:#FFFFFF;color:#0F172A;display:flex;flex-direction:column;padding:12px 20px calc(26px + env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;animation:dmFade .18s ease}
-html[data-theme="dark"] .dm-webmenu{background:#080D18;color:#EAF1FC}
+/* Left-Aligned Mobile Website Menu Overlay (scroll isolated from background) */
+.dm-webmenu{position:fixed;inset:0;z-index:80;background:var(--w-bg);color:var(--w-ink);display:flex;flex-direction:column;padding:8px 20px calc(22px + env(safe-area-inset-bottom,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;animation:dmFade .16s ease}
 @keyframes dmFade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .dm-webmenu-top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:52px;flex:none}
-.dm-webmenu-close{width:42px;height:42px;min-height:42px;padding:0;border-radius:12px;background:transparent;border:0;color:#0F172A;font-size:22px;display:inline-grid;place-items:center}
-html[data-theme="dark"] .dm-webmenu-close{color:#EAF1FC}
-.dm-webmenu-close:hover{background:#F1F5F9;filter:none}
-html[data-theme="dark"] .dm-webmenu-close:hover{background:#16253F}
-.dm-webmenu-list{flex:1 0 auto;margin:auto 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;padding:18px 0;text-align:center}
-.dm-webmenu-link{background:none;border:0;padding:4px 12px;min-height:auto;font-family:var(--font-disp);font-size:20px;font-weight:700;color:#334155;text-align:center}
-html[data-theme="dark"] .dm-webmenu-link{color:#E2E8F0}
-.dm-webmenu-link:hover{color:var(--acc);filter:none}
-.dm-webmenu-subwrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:-4px 0 4px}
-.dm-webmenu-sub{background:none;border:0;padding:2px 10px;min-height:auto;font-size:14.5px;font-weight:500;color:#64748B}
-html[data-theme="dark"] .dm-webmenu-sub{color:#93A6C5}
-.dm-webmenu-sub:hover{color:var(--acc);filter:none}
-.dm-webmenu-toggles{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:4px}
-.dm-webmenu-lang{background:#F1F5F9;color:#0F172A;border:1px solid rgba(15,23,42,.10);border-radius:10px;padding:6px 14px;min-height:36px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
-html[data-theme="dark"] .dm-webmenu-lang{background:#16253F;color:#EAF1FC;border-color:rgba(140,200,255,.18)}
-.dm-webmenu-cta{margin-top:8px;min-width:210px;background:linear-gradient(135deg,var(--ora),var(--acc));color:#fff;border:0;border-radius:12px;padding:13px 28px;min-height:48px;font-size:15px;font-weight:700;box-shadow:0 10px 24px rgba(25,113,229,.22)}
-.dm-webmenu-cta:hover{filter:brightness(1.05)}
+.dm-webmenu-close{width:44px;height:44px;min-height:44px;padding:0;border-radius:10px;background:transparent;border:0;color:var(--w-ink);display:inline-grid;place-items:center;transition:background-color .16s ease}
+.dm-webmenu-list{flex:1 0 auto;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:16px 0 20px}
+.dm-webmenu-link{background:none;border:0;padding:12px 4px;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--font-disp);font-size:19px;font-weight:700;letter-spacing:-.015em;color:var(--w-ink);text-align:left;border-radius:10px;transition:color .14s ease}
+.dm-webmenu-link svg{color:var(--w-mut);flex:none}
+.dm-webmenu-foot{flex:none;display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid var(--w-bdr)}
+.dm-webmenu-toggles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dm-webmenu-lang{background:var(--w-surf);color:var(--w-ink);border:1px solid var(--w-bdr);border-radius:12px;padding:10px 14px;min-height:44px;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.dm-webmenu-acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px}
+.dm-webmenu-login{background:transparent;color:var(--w-ink);border:1px solid var(--w-bdr-strong);border-radius:12px;padding:12px 16px;min-height:48px;font-size:14.5px;font-weight:700}
+.dm-webmenu-cta{background:var(--acc-fill);color:#fff;border:0;border-radius:12px;padding:12px 18px;min-height:48px;font-size:14.5px;font-weight:700;box-shadow:0 8px 20px rgba(29,99,216,.24)}
 
 /* Text wrapping & overflow prevention across rotated / compact screens */
 .dm-cov-copy,.dm-app-copy,.dm-track,.dm-reach-band,.dm-fitem,.dm-legal-sec,.dm-h1,.dm-lead,.dm-sec-hd h2,.dm-sec-hd p{min-width:0;overflow-wrap:anywhere}
@@ -364,8 +367,9 @@ html[data-theme="dark"] .dm-webmenu-lang{background:#16253F;color:#EAF1FC;border
   .dm-footer{margin-top:36px;padding:32px 0 22px}
 }
 @media(max-height:540px) and (orientation:landscape){
-  .dm-nav{height:50px;gap:10px}
+  .dm-nav{height:52px;gap:10px}
   .dm-links{display:none!important}
+  .dm-nav-login{display:none!important}
   .dm-mmenu{display:inline-grid!important}
   .dm-hero{padding:18px 0 24px;gap:22px}
   .dm-h1{font-size:clamp(26px,4.4vw,36px)}
@@ -894,26 +898,29 @@ html[data-theme="dark"] .dm-webmenu-lang{background:#16253F;color:#EAF1FC;border
       : `FOOD, GROCERY &amp; <span class="ora">FAST DELIVERY</span> IN DURAME`;
 
     return `
-    <div class="dm-navwrap">
+    <a class="dm-skip" href="#dm-main-content">${esc(T('Skip to main content', 'ወደ ዋናው ይዘት እለፍ'))}</a>
+    <div class="dm-navwrap" id="dmNavWrap">
       <header class="dm-nav">
         <div class="dm-brand-row">
-          <span class="dm-brand static">
-            <img src="icon-192.png" alt="${esc(wb)} logo" width="30" height="30" decoding="async">
+          <a class="dm-brand" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">
+            <img src="icon-192.png" alt="${esc(wb)} logo" width="29" height="29" decoding="async">
             <span>${esc(wb)}</span>
-          </span>
+          </a>
         </div>
         <nav class="dm-links" aria-label="Primary">
-          <a href="#dm-services" onclick="landScroll('dm-services');return false">${esc(T('Services', 'አገልግሎቶች'))}</a>
-          <a href="#dm-how" onclick="landScroll('dm-how');return false">${esc(T('How It Works', 'አሰራሩ'))}</a>
-          <a href="#dm-partner" onclick="landScroll('dm-partner');return false">${esc(T('Partner', 'አጋር ይሁኑ'))}</a>
-          <a href="#dm-contact" onclick="landScroll('dm-contact');return false">${esc(T('Contact', 'ያግኙን'))}</a>
-          <a href="#login" onclick="goLogin();return false">${esc(L('Log in'))}</a>
+          <a href="#dm-live-spots" data-sec="dm-live-spots" onclick="landScroll('dm-live-spots');return false">${esc(T('Spots', 'ሱቆች'))}</a>
+          <a href="#dm-services" data-sec="dm-services" onclick="landScroll('dm-services');return false">${esc(T('Services', 'አገልግሎቶች'))}</a>
+          <a href="#dm-how" data-sec="dm-how" onclick="landScroll('dm-how');return false">${esc(T('How It Works', 'አሰራሩ'))}</a>
+          <a href="#dm-coverage-sec" data-sec="dm-coverage-sec" onclick="landScroll('dm-coverage-sec');return false">${esc(T('Fees', 'ዋጋና ክልል'))}</a>
+          <a href="#dm-partner" data-sec="dm-partner" onclick="landScroll('dm-partner');return false">${esc(T('Partner', 'አጋር ይሁኑ'))}</a>
         </nav>
         <div class="dm-nav-r">
-          <button type="button" class="dm-nav-lang dm-nav-theme" aria-label="${esc(S.theme === 'light' ? L('Dark') : L('Light'))}" title="${esc(S.theme === 'light' ? L('Dark') : L('Light'))}" onclick="setTheme(S.theme==='light'?'dark':'light')">${ico(S.theme === 'light' ? 'moon' : 'sun', 15, 'si m0')}</button>
-          <button type="button" class="dm-nav-lang" onclick="setLang('${S.lang === 'am' ? 'en' : 'am'}')">${S.lang === 'am' ? 'EN' : 'አማ'}</button>
+          <button type="button" class="dm-nav-util dm-nav-theme" aria-label="${esc(S.theme === 'light' ? L('Dark') : L('Light'))}" title="${esc(S.theme === 'light' ? L('Dark') : L('Light'))}" onclick="setTheme(S.theme==='light'?'dark':'light')">${ico(S.theme === 'light' ? 'moon' : 'sun', 16, 'si m0')}</button>
+          <button type="button" class="dm-nav-util" aria-label="${esc(S.lang === 'am' ? 'Switch to English' : 'ወደ አማርኛ ቀይር')}" onclick="setLang('${S.lang === 'am' ? 'en' : 'am'}')">${S.lang === 'am' ? 'EN' : 'አማ'}</button>
+          <span class="dm-nav-sep" aria-hidden="true"></span>
+          <button type="button" class="dm-nav-login" onclick="goLogin()">${esc(L('Log in'))}</button>
           <button type="button" class="dm-nav-cta" onclick="observeDurame()">${esc(T('Order Now', 'አሁን ይዘዙ'))}</button>
-          <button type="button" class="dm-mmenu" aria-label="${esc(L('Menu'))}" aria-expanded="${!!S.webMenuOpen}" onclick="toggleMenu()">
+          <button type="button" class="dm-mmenu" aria-label="${esc(L('Menu'))}" aria-expanded="${!!S.webMenuOpen}" aria-controls="dmWebMenu" onclick="toggleMenu()">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
         </div>
@@ -1202,16 +1209,20 @@ html[data-theme="dark"] .dm-webmenu-lang{background:#16253F;color:#EAF1FC;border
   }
 
   /* Centered Full-Screen Website Menu Overlay (scroll isolated from background) */
-  function closeWebMenu() {
+  function closeWebMenu(restoreFocus) {
+    const wasOpen = !!S.webMenuOpen || !!document.getElementById('dmWebMenu');
     S.webMenuOpen = false;
     const old = document.getElementById('dmWebMenu');
     if (old) old.remove();
     const btn = document.querySelector('.dm-mmenu');
-    if (btn) btn.setAttribute('aria-expanded', 'false');
+    if (btn) {
+      btn.setAttribute('aria-expanded', 'false');
+      if (restoreFocus && wasOpen) btn.focus();
+    }
     if (typeof window._lockBgScroll === 'function' && !S.menuOpen) window._lockBgScroll(false);
   }
   window._closeWebMenuIfOpen = function () {
-    if (S.webMenuOpen) { closeWebMenu(); return true; }
+    if (S.webMenuOpen) { closeWebMenu(true); return true; }
     return false;
   };
 
@@ -1229,39 +1240,50 @@ html[data-theme="dark"] .dm-webmenu-lang{background:#16253F;color:#EAF1FC;border
     wrap.setAttribute('role', 'dialog');
     wrap.setAttribute('aria-modal', 'true');
     wrap.setAttribute('aria-label', L('Menu'));
+    const chev = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
     wrap.innerHTML = `
       <div class="dm-webmenu-top">
-        <span class="dm-brand static"><img src="icon-192.png" alt="${esc(wb)} logo" width="30" height="30" decoding="async"><span>${esc(wb)}</span></span>
-        <button type="button" class="dm-webmenu-close" id="dmWmX" aria-label="${esc(L('Close'))}">✕</button>
+        <span class="dm-brand static"><img src="icon-192.png" alt="${esc(wb)} logo" width="29" height="29" decoding="async"><span>${esc(wb)}</span></span>
+        <button type="button" class="dm-webmenu-close" id="dmWmX" aria-label="${esc(L('Close'))}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
-      <div class="dm-webmenu-list">
-        <button type="button" class="dm-webmenu-link" data-act="how">${esc(T('How It Works', 'አሰራሩ'))}</button>
-        <button type="button" class="dm-webmenu-link" data-act="services">${esc(T('Services', 'አገልግሎቶች'))}</button>
-        <div class="dm-webmenu-subwrap">
-          <button type="button" class="dm-webmenu-sub" data-cat="Food">${esc(T('Food Delivery', 'ምግብ'))}</button>
-          <button type="button" class="dm-webmenu-sub" data-cat="Grocery">${esc(T('Grocery Delivery', 'ግሮሰሪ'))}</button>
-          <button type="button" class="dm-webmenu-sub" data-cat="Local Retail">${esc(T('Retail', 'ልዩ ልዩ ሱቆች'))}</button>
-          <button type="button" class="dm-webmenu-sub" data-cat="Construction Material">${esc(T('Construction Tools', 'የግንባታ መሳሪያዎች'))}</button>
-        </div>
-        <button type="button" class="dm-webmenu-link" data-act="coverage">${esc(T('Coverage', 'የማድረሻ ክልል'))}</button>
-        <button type="button" class="dm-webmenu-link" data-act="partner">${esc(T('Partner', 'አጋር ይሁኑ'))}</button>
-        <button type="button" class="dm-webmenu-link" data-act="app">${esc(ios ? iosCta : T('Download App', 'መተግበሪያ አውርድ'))}</button>
-        <button type="button" class="dm-webmenu-link" data-act="faq">${esc(T('FAQ', 'ጥያቄና መልስ'))}</button>
-        <button type="button" class="dm-webmenu-link" data-act="contact">${esc(T('Contact', 'ያግኙን'))}</button>
-        <button type="button" class="dm-webmenu-link" data-act="login">${esc(L('Log in'))}</button>
+      <nav class="dm-webmenu-list" aria-label="${esc(L('Menu'))}">
+        <button type="button" class="dm-webmenu-link" data-act="spots"><span>${esc(T('Open Spots', 'ክፍት ሱቆች'))}</span>${chev}</button>
+        <button type="button" class="dm-webmenu-link" data-act="services"><span>${esc(T('What We Deliver', 'የምናደርሳቸው'))}</span>${chev}</button>
+        <button type="button" class="dm-webmenu-link" data-act="how"><span>${esc(T('How It Works', 'አሰራሩ'))}</span>${chev}</button>
+        <button type="button" class="dm-webmenu-link" data-act="coverage"><span>${esc(T('Coverage & Fees', 'የማድረሻ ክልልና ዋጋ'))}</span>${chev}</button>
+        <button type="button" class="dm-webmenu-link" data-act="app"><span>${esc(ios ? iosCta : T('Android & Telegram', 'አንድሮይድ እና ቴሌግራም'))}</span>${chev}</button>
+        <button type="button" class="dm-webmenu-link" data-act="partner"><span>${esc(T('Partner With Us', 'አጋር ይሁኑ'))}</span>${chev}</button>
+        <button type="button" class="dm-webmenu-link" data-act="faq"><span>${esc(T('FAQ', 'ጥያቄና መልስ'))}</span>${chev}</button>
+        <button type="button" class="dm-webmenu-link" data-act="contact"><span>${esc(T('Contact & Socials', 'አድራሻና ማህበራዊ ገጾች'))}</span>${chev}</button>
+      </nav>
+      <div class="dm-webmenu-foot">
         <div class="dm-webmenu-toggles">
-          <button type="button" class="dm-webmenu-lang" data-act="theme">${ico(S.theme === 'light' ? 'moon' : 'sun', 14, 'si m0')} ${esc(S.theme === 'light' ? L('Dark') : L('Light'))}</button>
+          <button type="button" class="dm-webmenu-lang" data-act="theme">${ico(S.theme === 'light' ? 'moon' : 'sun', 15, 'si m0')} ${esc(S.theme === 'light' ? L('Dark') : L('Light'))}</button>
           <button type="button" class="dm-webmenu-lang" data-act="lang">${S.lang === 'am' ? 'English' : 'አማርኛ'}</button>
         </div>
-        <button type="button" class="dm-webmenu-cta" data-act="order">${esc(T('Order Now', 'አሁን ይዘዙ'))}</button>
+        <div class="dm-webmenu-acts">
+          <button type="button" class="dm-webmenu-login" data-act="login">${esc(L('Log in'))}</button>
+          <button type="button" class="dm-webmenu-cta" data-act="order">${esc(T('Order Now', 'አሁን ይዘዙ'))}</button>
+        </div>
       </div>`;
+    wrap.addEventListener('keydown', e => {
+      if (e.key !== 'Tab') return;
+      const focusables = [...wrap.querySelectorAll('button:not([disabled]), a[href]')];
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     document.body.appendChild(wrap);
     const xBtn = document.getElementById('dmWmX');
-    if (xBtn) xBtn.onclick = closeWebMenu;
+    if (xBtn) {
+      xBtn.onclick = () => closeWebMenu(true);
+      xBtn.focus();
+    }
     wrap.querySelectorAll('[data-cat]').forEach(b => {
       b.onclick = () => {
         const c = b.getAttribute('data-cat');
-        closeWebMenu();
+        closeWebMenu(false);
         landBrowseCategory(c);
       };
     });
@@ -1276,14 +1298,15 @@ html[data-theme="dark"] .dm-webmenu-lang{background:#16253F;color:#EAF1FC;border
           setTheme(S.theme === 'light' ? 'dark' : 'light');
           return;
         }
-        closeWebMenu();
-        if (a === 'how') landScroll('dm-how');
+        closeWebMenu(false);
+        if (a === 'spots') landScroll('dm-live-spots');
+        else if (a === 'how') landScroll('dm-how');
         else if (a === 'services') landScroll('dm-services');
         else if (a === 'coverage') landScroll('dm-coverage-sec');
         else if (a === 'partner') landScroll('dm-partner');
         else if (a === 'faq') landScroll('dm-faq');
         else if (a === 'contact') landScroll('dm-contact');
-        else if (a === 'app') installApp();
+        else if (a === 'app') landScroll('dm-app');
         else if (a === 'login') goLogin();
         else if (a === 'order') observeDurame();
       };
@@ -1295,16 +1318,16 @@ html[data-theme="dark"] .dm-webmenu-lang{background:#16253F;color:#EAF1FC;border
     if (isWebsiteMode()) {
       S.webMenuOpen = typeof force === 'boolean' ? force : !S.webMenuOpen;
       if (S.webMenuOpen) renderWebMenu();
-      else closeWebMenu();
+      else closeWebMenu(true);
       const btn = document.querySelector('.dm-mmenu');
       if (btn) btn.setAttribute('aria-expanded', String(!!S.webMenuOpen));
       return;
     }
-    closeWebMenu();
+    closeWebMenu(false);
     return _tm0(force);
   };
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && S.webMenuOpen) closeWebMenu();
+    if (e.key === 'Escape' && S.webMenuOpen) closeWebMenu(true);
   });
 
   /* Wrap viewKey, gate, renderDrawer, and draw cleanly */
@@ -1393,8 +1416,41 @@ html[data-theme="dark"] .dm-webmenu-lang{background:#16253F;color:#EAF1FC;border
         brandEl.onkeydown = null;
       }
     }
+    if (web) syncNavScroll();
     if (web && S.webMenuOpen) renderWebMenu();
   };
+
+  let navTick = false;
+  function syncNavScroll() {
+    const wrap = document.getElementById('dmNavWrap');
+    if (!wrap) return;
+    const y = window.scrollY || 0;
+    wrap.classList.toggle('is-scrolled', y > 14);
+    const links = wrap.querySelectorAll('.dm-links a[data-sec]');
+    if (!links.length) return;
+    let activeId = '';
+    if (y > 200) {
+      links.forEach(a => {
+        const id = a.getAttribute('data-sec');
+        const sec = document.getElementById(id);
+        if (sec && sec.getBoundingClientRect().top <= 180) activeId = id;
+      });
+    }
+    links.forEach(a => {
+      const on = a.getAttribute('data-sec') === activeId;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', () => {
+    if (navTick || !isWebsiteMode()) return;
+    navTick = true;
+    requestAnimationFrame(() => {
+      navTick = false;
+      syncNavScroll();
+    });
+  }, { passive: true });
 
   if (isWebsiteMode()) {
     const ov = document.getElementById('permov');
