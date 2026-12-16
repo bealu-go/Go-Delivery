@@ -278,11 +278,37 @@ body.dm-web-on .dm-phone-foot-btn:hover,body.dm-web-on a.dm-phone-foot-btn:hover
 .dm-icobox{width:42px;height:42px;border-radius:12px;background:var(--acc-soft);color:var(--acc-ink);display:grid;place-items:center;flex:none}
 .dm-icobox.ora{background:var(--ora-soft);color:var(--ora-ink)}
 
-.dm-cat-thumb{height:110px;border-radius:12px;overflow:hidden;position:relative;background:var(--w-surf2);margin-bottom:4px}
-.dm-cat-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+/* What We Deliver — Open 2x2 Spatial Grid (no divider lines) */
+.dm-cat-matrix{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media(min-width:760px){.dm-cat-matrix{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 44px}}
+.dm-cat-cell{background:transparent;border:0;border-radius:16px;padding:12px 14px;margin:-12px -14px;display:flex;align-items:flex-start;gap:16px;text-align:left;cursor:pointer;color:var(--w-ink);transition:background-color .16s ease}
+.dm-cat-cell:hover{filter:none}
+.dm-cat-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.dm-cat-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.dm-cat-hd h3{margin:0;font-family:var(--font-disp);font-size:19px;font-weight:700;color:var(--w-ink);line-height:1.25;transition:color .16s ease}
+.dm-cat-state{font-size:12px;font-weight:700;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6px;color:var(--w-mut)}
+.dm-cat-state.live{color:var(--ok-ink)}
+.dm-cat-state.live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.dm-cat-body p{margin:0;font-size:14.5px;color:var(--w-mut);line-height:1.58;max-width:46ch}
+.dm-cat-go{margin-top:4px;font-size:13.5px;font-weight:700;color:var(--acc-ink);display:inline-flex;align-items:center;gap:5px;transition:color .16s ease}
+.dm-cat-go svg{transition:transform .16s ease}
 
-/* Steps */
-.dm-stepnum{font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--ora)}
+/* How It Works — Editorial Split + Connected Step Rail (Cardless) */
+.dm-how-split{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+@media(min-width:900px){.dm-how-split{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:56px}}
+.dm-how-intro .dm-sec-hd{margin:0 0 20px}
+body.dm-web-on a.dm-how-link{background:none;border:0;padding:6px 0;min-height:40px;color:var(--acc-ink);font-size:14.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;text-decoration:none;cursor:pointer}
+body.dm-web-on a.dm-how-link:hover{text-decoration:underline;color:var(--acc-ink);filter:none}
+.dm-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.dm-step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;align-items:stretch}
+.dm-step-rail{display:flex;flex-direction:column;align-items:center}
+.dm-step-num{width:40px;height:40px;border-radius:50%;background:var(--ora-soft);border:1px solid var(--ora-bdr);color:var(--ora-ink);font-family:var(--font-mono);font-size:13.5px;font-weight:800;display:grid;place-items:center;flex:none}
+.dm-step-line{width:1px;flex:1;min-height:24px;background:var(--w-bdr-strong);margin:8px 0}
+.dm-step:last-child .dm-step-line{display:none}
+.dm-step-body{padding:4px 0 32px}
+.dm-step:last-child .dm-step-body{padding-bottom:4px}
+.dm-step-body h3{margin:0 0 6px;font-family:var(--font-disp);font-size:19px;font-weight:700;color:var(--w-ink);line-height:1.25}
+.dm-step-body p{margin:0;font-size:14.5px;color:var(--w-mut);line-height:1.62;max-width:54ch}
 
 /* Coverage & Delivery Fees — Cardless Formula Lockup + Animated Motorcycle Stops */
 .dm-cov-split{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
@@ -1471,61 +1497,62 @@ body.dm-web-on a.dm-dev-link:hover{color:var(--ora-ink)!important}
 
     ${renderLiveSpotsSection(allMerchants)}
 
-    <section class="dm-sec" id="dm-services">
+    <section class="dm-sec dm-band" id="dm-services">
       <div class="dm-sec-hd">
-        <div class="dm-sec-ey">${esc(T('Categories', 'ምድቦች'))}</div>
-        <h2>${esc(T('Everything you need in Durame, delivered fast', 'በዱራሜ የሚፈልጉትን ሁሉ በፍጥነት እናደርሳለን'))}</h2>
-        <p>${esc(T('Tap any category to browse Durame spots or check newly added shops.', 'በዱራሜ ያሉ ሱቆችን ለመመልከት ከታች አንዱን ምድብ ይምረጡ።'))}</p>
+        <div class="dm-sec-ey">${esc(T('What We Deliver', 'የምናደርሳቸው'))}</div>
+        <h2>${esc(T('Order food today, with more shops joining across Durame', 'ዛሬ ምግብ ይዘዙ፤ ተጨማሪ የዱራሜ ሱቆች በቅርቡ ይቀላቀላሉ'))}</h2>
       </div>
-      <div class="dm-grid4">
-        <button type="button" class="dm-wcard click" onclick="landBrowseCategory('Food')">
-          <div class="dm-icobox ora">${ico('utensils', 22)}</div>
-          <h3>${esc(T('Food, Pastry & Juice', 'ምግብ፣ ዳቦ/ኬክ እና ጁስ'))}</h3>
-          <p>${esc(T('Burgers, pizza, local Ethiopian dishes, fresh bakery goods, and cold juices from Durame kitchens.', 'በርገር፣ ፒዛ፣ ባህላዊ ምግቦች፣ ትኩስ ዳቦና ኬክ እንዲሁም ጁስ።'))}</p>
-          <span class="dm-act">${esc(T('Browse Food', 'ምግብ ይዩ'))}</span>
-        </button>
-        <button type="button" class="dm-wcard click" onclick="landBrowseCategory('Grocery')">
-          <div class="dm-icobox">${ico('cart', 22)}</div>
-          <h3>${esc(T('Groceries & Staples', 'ግሮሰሪ እና አስቤዛ'))}</h3>
-          <p>${esc(T('Category ready for fresh produce, cooking oil, eggs, and home staples across Durame.', 'ትኩስ አትክልት፣ ዘይት፣ እንቁላልና አስቤዛ — አዳዲስ ሱቆች በመመዝገብ ላይ ናቸው።'))}</p>
-          <span class="dm-act">${esc(T('Browse Grocery', 'ግሮሰሪ ይዩ'))}</span>
-        </button>
-        <button type="button" class="dm-wcard click" onclick="landBrowseCategory('Local Retail')">
-          <div class="dm-icobox ora">${ico('gift', 22)}</div>
-          <h3>${esc(T('Retail & Gifts', 'ልዩ ልዩ ሱቆች እና ስጦታ'))}</h3>
-          <p>${esc(T('Category ready for neighborhood gifts, accessories, clothing, and everyday retail shops.', 'የስጦታና ልዩ ልዩ የሰፈር ሱቆች — አዳዲስ አጋሮች በመመዝገብ ላይ ናቸው።'))}</p>
-          <span class="dm-act">${esc(T('Browse Retail', 'ሱቆችን ይዩ'))}</span>
-        </button>
-        <button type="button" class="dm-wcard click" onclick="landBrowseCategory('Construction Material')">
-          <div class="dm-icobox">${ico('wrench', 22)}</div>
-          <h3>${esc(T('Construction Tools', 'የግንባታ መሳሪያዎች'))}</h3>
-          <p>${esc(T('Category ready for motorbike-sized hardware, fasteners, electrical, and plumbing supplies.', 'በሞተር የሚጫኑ የግንባታና የቧንቧ መሳሪያዎች — አዳዲስ ሱቆች በመመዝገብ ላይ ናቸው።'))}</p>
-          <span class="dm-act">${esc(T('Browse Hardware', 'መሳሪያዎችን ይዩ'))}</span>
-        </button>
+      <div class="dm-cat-matrix">
+        ${categories.map(c => {
+          const isLive = countByVertical(c.key) > 0;
+          return `<button type="button" class="dm-cat-cell" onclick="landBrowseCategory('${c.key}')">
+            <span class="dm-icobox${c.ora ? ' ora' : ''}" aria-hidden="true">${ico(c.ico, 20)}</span>
+            <span class="dm-cat-body">
+              <span class="dm-cat-hd">
+                <h3>${esc(c.title)}</h3>
+                <span class="dm-cat-state${isLive ? ' live' : ''}">${esc(isLive ? T('Live now', 'ክፍት ነው') : T('Onboarding', 'በመመዝገብ ላይ'))}</span>
+              </span>
+              <p>${esc(c.desc)}</p>
+              ${isLive ? `<span class="dm-cat-go">${esc(c.ctaLive)} <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>` : ''}
+            </span>
+          </button>`;
+        }).join('')}
       </div>
     </section>
 
     <section class="dm-sec" id="dm-how">
-      <div class="dm-sec-hd">
-        <div class="dm-sec-ey">${esc(T('Simple Process', 'ቀላል አሰራር'))}</div>
-        <h2>${esc(T('Order in 3 easy steps', 'በ3 ቀላል ደረጃዎች ይዘዙ'))}</h2>
-      </div>
-      <div class="dm-grid3">
-        <div class="dm-wcard">
-          <span class="dm-stepnum">01. ${esc(T('Browse & Pick', 'ይምረጡ'))}</span>
-          <h3>${esc(T('Pick a shop & add items', 'ሱቅ መርጠው ዕቃዎችን ያስገቡ'))}</h3>
-          <p>${esc(T('Explore shops in Durame via web, the mobile app, or @' + botUser + ' on Telegram and customize add-ons in seconds.', 'በዱራሜ ያሉ ሱቆችን በድረ-ገጽ፣ በመተግበሪያ ወይም በቴሌግራም @' + botUser + ' ይመልከቱ።'))}</p>
+      <div class="dm-how-split">
+        <div class="dm-how-intro">
+          <div class="dm-sec-hd">
+            <div class="dm-sec-ey">${esc(T('How It Works', 'አሰራሩ'))}</div>
+            <h2>${esc(T('From tap to doorstep in 3 steps', 'በ3 ቀላል ደረጃዎች ወደ በርዎ'))}</h2>
+            <p>${esc(T('No subscription fees or upfront card required. Browse free, see your delivery fee before confirming, and pay on arrival.', 'ምንም ወርሃዊ ክፍያ የለም። በነፃ ይምረጡ፣ የማድረሻ ዋጋውን አስቀድመው ይዩና ዕቃው ሲደርስ ይክፈሉ።'))}</p>
+          </div>
+          <a class="dm-how-link" href="#dm-coverage-sec" onclick="landScroll('dm-coverage-sec');return false">${esc(T('See delivery fees & coverage', 'የማድረሻ ዋጋና ክልል ይዩ'))} <span aria-hidden="true">→</span></a>
         </div>
-        <div class="dm-wcard">
-          <span class="dm-stepnum">02. ${esc(T('Confirm', 'ያረጋግጡ'))}</span>
-          <h3>${esc(T('Pin address & place order', 'አድራሻዎን መርጠው ትዕዛዝ ይላኩ'))}</h3>
-          <p>${esc(T('Share your GPS or neighborhood landmark to see your distance-based fee (starting ETB 30) before confirming.', 'ያሉበትን ቦታ ካርታው ላይ ያመልክቱና ጠቅላላ ሂሳቡን አይተው ትዕዛዝዎን ያረጋግጡ።'))}</p>
-        </div>
-        <div class="dm-wcard">
-          <span class="dm-stepnum">03. ${esc(T('Handover', 'መረከብ'))}</span>
-          <h3>${esc(T('Track delivery to your door', 'ትዕዛዝዎን እስከ በርዎ ይከታተሉ'))}</h3>
-          <p>${esc(T('Watch your order move toward your door on the live map until smooth handover.', 'ትዕዛዝዎ ወደ በርዎ ሲመጣ በካርታ ላይ በቀጥታ እያዩ ይረከቡ።'))}</p>
-        </div>
+        <ol class="dm-steps">
+          <li class="dm-step">
+            <div class="dm-step-rail" aria-hidden="true"><span class="dm-step-num">01</span><span class="dm-step-line"></span></div>
+            <div class="dm-step-body">
+              <h3>${esc(T('Pick a shop and add items', 'ሱቅ መርጠው ዕቃዎችን ያስገቡ'))}</h3>
+              <p>${esc(T('Browse Durame menus on this website, the Android app, or @' + botUser + ' on Telegram and add any extras you want.', 'በዱራሜ ያሉ ሱቆችን በድረ-ገጽ፣ በአንድሮይድ መተግበሪያ ወይም በቴሌግራም @' + botUser + ' ይምረጡ።'))}</p>
+            </div>
+          </li>
+          <li class="dm-step">
+            <div class="dm-step-rail" aria-hidden="true"><span class="dm-step-num">02</span><span class="dm-step-line"></span></div>
+            <div class="dm-step-body">
+              <h3>${esc(T('Pin your address and confirm', 'አድራሻዎን መርጠው ያረጋግጡ'))}</h3>
+              <p>${esc(T('Share your GPS or pick a Durame neighborhood landmark to see the exact distance-based fee before placing your order.', 'ያሉበትን ቦታ ወይም ሰፈር ይምረጡ፤ የማድረሻ ዋጋውን በግልጽ አይተው ትዕዛዝዎን ያረጋግጡ።'))}</p>
+            </div>
+          </li>
+          <li class="dm-step">
+            <div class="dm-step-rail" aria-hidden="true"><span class="dm-step-num">03</span><span class="dm-step-line"></span></div>
+            <div class="dm-step-body">
+              <h3>${esc(T('Track live and pay at your door', 'በካርታ ይከታተሉና ሲደርስ ይክፈሉ'))}</h3>
+              <p>${esc(T('Follow your rider on the live map, share your SMS handover code on arrival, and pay cash on delivery.', 'አድራሽዎን በካርታ ይከታተሉ፤ ዕቃው ሲደርስ በSMS የተላከውን ኮድ ሰጥተው በጥሬ ገንዘብ ይክፈሉ።'))}</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
