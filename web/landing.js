@@ -326,22 +326,28 @@ body.dm-web-on a.dm-soc{width:44px;height:44px;border-radius:12px;background:var
   body.dm-web-on a.dm-soc:hover{border-color:var(--ora-ink);color:var(--ora-ink);text-decoration:none}
 }
 
-/* Footer */
-.dm-footer{background:#EFF4FA;color:#334155;margin:48px -20px 0;padding:44px 20px 26px;border-top:1px solid var(--w-bdr);scroll-margin-top:74px}
-html[data-theme="dark"] .dm-footer{background:#0B1222;color:#93A6C5}
-.dm-fgrid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:28px}
-@media(min-width:760px){.dm-fgrid{grid-template-columns:1.5fr 1fr 1fr 1.2fr}}
-.dm-footer h4{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.03em;color:var(--w-ink)}
-.dm-flist{display:grid;gap:8px}
-.dm-flist a,.dm-flist button{background:none;border:0;padding:0;min-height:auto;color:var(--w-mut);font-size:14px;font-weight:500;text-align:left;text-decoration:none;justify-content:flex-start}
-.dm-flist a:hover,.dm-flist button:hover{color:var(--acc);text-decoration:underline;filter:none}
-.dm-fbot{max-width:1160px;margin:28px auto 0;padding-top:18px;border-top:1px solid var(--w-bdr);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--w-mut)}
-.dm-flegal{display:flex;flex-wrap:wrap;gap:16px}
-.dm-flegal button{background:none;border:0;padding:0;min-height:auto;color:var(--w-mut);font-size:13px;font-weight:500}
-.dm-flegal button:hover{color:var(--acc);text-decoration:underline;filter:none}
-.dm-footer .dm-soc{background:#FFFFFF;border-color:var(--w-bdr);color:var(--w-ink)}
-html[data-theme="dark"] .dm-footer .dm-soc{background:var(--w-surf);color:var(--w-ink)}
-.dm-footer .dm-soc:hover{border-color:var(--ora);color:var(--ora)}
+/* Footer — Editorial Seamless + Architectural Wordmark */
+.dm-footer{color:var(--w-mut);margin:24px 0 0;padding:56px 0 32px;scroll-margin-top:80px}
+.dm-ft-top{display:flex;flex-direction:column;gap:32px}
+@media(min-width:820px){.dm-ft-top{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:48px}}
+.dm-ft-brand{max-width:340px;display:flex;flex-direction:column;gap:12px}
+.dm-ft-desc{margin:0;font-family:var(--w-disp);font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.4;color:var(--w-ink2)}
+.dm-ft-status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--w-mut);margin-top:2px}
+.dm-ft-dot{width:7px;height:7px;border-radius:999px;background:var(--ok);flex:none}
+.dm-ft-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 36px}
+@media(min-width:820px){.dm-ft-cols{grid-template-columns:repeat(2,minmax(160px,200px));gap:48px}}
+.dm-ft-h{margin:0 0 12px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--w-ink)}
+.dm-flist{display:grid;gap:2px}
+body.dm-web-on .dm-flist a,body.dm-web-on .dm-flist button{background:none;border:0;padding:6px 0;min-height:36px;color:var(--w-mut);font-size:14px;font-weight:500;text-align:left;text-decoration:none;display:inline-flex;align-items:center;justify-content:flex-start;width:fit-content;transition:color .16s ease}
+body.dm-web-on .dm-flist a:hover,body.dm-web-on .dm-flist button:hover{color:var(--w-ink);text-decoration:none;filter:none}
+.dm-ft-mark{margin:40px 0 18px;font-family:var(--font-disp);font-weight:800;font-size:clamp(42px,11.6vw,144px);line-height:.88;letter-spacing:-.045em;text-align:center;white-space:nowrap;overflow:hidden;user-select:none;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.015) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="light"] .dm-ft-mark{background:linear-gradient(180deg,rgba(15,23,42,.085) 0%,rgba(15,23,42,.012) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dm-fbot{padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;font-size:13px;color:var(--w-mut)}
+.dm-flegal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.dm-flegal button{background:none;border:0;padding:6px 0;min-height:36px;color:var(--w-mut);font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:5px}
+.dm-flegal button:hover{color:var(--w-ink);text-decoration:underline;filter:none}
+.dm-flegal button.dm-ft-util{padding:6px 12px;border-radius:999px;border:1px solid var(--w-bdr);background:var(--w-surf);color:var(--w-ink);font-weight:600;text-decoration:none}
+.dm-flegal button.dm-ft-util:hover{border-color:var(--acc-ring);color:var(--acc-ink);text-decoration:none}
 .dm-dev-wrap{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px}
 body.dm-web-on a.dm-dev-link{color:var(--acc-ink)!important;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:6px 4px;display:inline-flex;align-items:center;min-height:36px}
 body.dm-web-on a.dm-dev-link:hover{color:var(--ora-ink)!important}
@@ -1111,56 +1117,47 @@ body.dm-web-on a.dm-dev-link:hover{color:var(--ora-ink)!important}
         </div>
       </div>
     </section>
-    </div>
-
-    <footer class="dm-footer">
-      <div class="dm-fgrid">
-        <div>
-          <div class="dm-brand static" style="color:var(--w-ink);margin-bottom:10px">
+    <footer class="dm-footer dm-band">
+      <div class="dm-ft-top">
+        <div class="dm-ft-brand">
+          <div class="dm-brand static" style="color:var(--w-ink)">
             <img src="icon-192.png" alt="" width="28" height="28" decoding="async">
             <span>${esc(wb)}</span>
           </div>
-          <p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:var(--w-mut)">${esc(T('Food, groceries, retail items, and compact construction supplies delivered across Durame, Ethiopia.', 'በዱራሜ ምግብ፣ አስቤዛ፣ ልዩ ልዩ ሱቆች እና የግንባታ ዕቃዎችን እናደርሳለን።'))}</p>
-          ${socialLinksHtml()}
+          <p class="dm-ft-desc">${esc(T('Set to GO. Right on time.', 'ሁሌም ዝግጁ፣ ሁሌም በሰዓቱ።'))}</p>
+          <span class="dm-ft-status"><span class="dm-ft-dot" aria-hidden="true"></span>${esc(T('Durame, Kembata Zone · Daily 7:30 AM – 10:00 PM', 'ዱራሜ፣ ከምባታ ዞን · በየቀኑ 1:30 – 4:00 (ምሽት)'))}</span>
         </div>
-        <div>
-          <h4>${esc(T('Services', 'አገልግሎቶች'))}</h4>
-          <div class="dm-flist">
-            <button type="button" onclick="landBrowseCategory('Food')">${esc(T('Food Delivery', 'የምግብ ማድረስ'))}</button>
-            <button type="button" onclick="landBrowseCategory('Grocery')">${esc(T('Grocery Delivery', 'የአስቤዛ ማድረስ'))}</button>
-            <button type="button" onclick="landBrowseCategory('Local Retail')">${esc(T('Retail', 'ልዩ ልዩ ሱቆች'))}</button>
-            <button type="button" onclick="landBrowseCategory('Construction Material')">${esc(T('Construction Tools', 'የግንባታ መሳሪያዎች'))}</button>
-          </div>
-        </div>
-        <div>
-          <h4>${esc(T('Platform', 'መድረክ'))}</h4>
-          <div class="dm-flist">
-            <button type="button" onclick="observeDurame()">${esc(T('Browse Durame', 'የዱራሜ ሱቆችን ይዩ'))}</button>
-            <button type="button" onclick="S.gate='mreg';draw();scrollTo(0,0)">${esc(L('Partner with us'))}</button>
-            <button type="button" onclick="landScroll('dm-contact')">${esc(T('Ride With Us', 'ከእኛ ጋር ይስሩ'))}</button>
-            <button type="button" onclick="landScroll('dm-faq')">${esc(T('FAQ', 'ጥያቄና መልስ'))}</button>
-            <button type="button" onclick="installApp()">${esc(ios ? iosCta : L('Install app'))}</button>
-          </div>
-        </div>
-        <div>
-          <h4>${esc(T('Contact', 'አድራሻ'))}</h4>
-          <div class="dm-flist">
-            <a href="tel:${SOCIAL.phones[0]}">${SOCIAL.phones[0]}</a>
-            <a href="tel:${SOCIAL.phones[1]}">${SOCIAL.phones[1]}</a>
-            <a href="mailto:${esc(SOCIAL.email)}">${esc(SOCIAL.email)}</a>
-            <a href="${esc(SOCIAL.telegramChannel)}" target="_blank" rel="noopener noreferrer">t.me/Godeliveryet</a>
-            <a href="${esc(SOCIAL.twitter)}" target="_blank" rel="noopener noreferrer">X: @Godeliveryet</a>
-            <span style="font-size:13px;color:var(--w-mut)">${esc(L('Durame, Ethiopia'))}</span>
-          </div>
+        <div class="dm-ft-cols">
+          <nav aria-label="${esc(T('Services', 'አገልግሎቶች'))}">
+            <h3 class="dm-ft-h">${esc(T('Services', 'አገልግሎቶች'))}</h3>
+            <div class="dm-flist">
+              <button type="button" onclick="landBrowseCategory('Food')">${esc(T('Food Delivery', 'የምግብ ማድረስ'))}</button>
+              <button type="button" onclick="landBrowseCategory('Grocery')">${esc(T('Grocery Delivery', 'የአስቤዛ ማድረስ'))}</button>
+              <button type="button" onclick="landBrowseCategory('Local Retail')">${esc(T('Retail', 'ልዩ ልዩ ሱቆች'))}</button>
+              <button type="button" onclick="landBrowseCategory('Construction Material')">${esc(T('Construction Tools', 'የግንባታ መሳሪያዎች'))}</button>
+            </div>
+          </nav>
+          <nav aria-label="${esc(T('Platform', 'መድረክ'))}">
+            <h3 class="dm-ft-h">${esc(T('Platform', 'መድረክ'))}</h3>
+            <div class="dm-flist">
+              <button type="button" onclick="observeDurame()">${esc(T('Browse Durame', 'የዱራሜ ሱቆችን ይዩ'))}</button>
+              <button type="button" onclick="S.gate='mreg';draw();scrollTo(0,0)">${esc(L('Partner with us'))}</button>
+              <button type="button" onclick="landScroll('dm-contact')">${esc(T('Ride With Us', 'ከእኛ ጋር ይስሩ'))}</button>
+              <button type="button" onclick="landScroll('dm-faq')">${esc(T('FAQ', 'ጥያቄና መልስ'))}</button>
+              <button type="button" onclick="installApp()">${esc(ios ? iosCta : L('Install app'))}</button>
+            </div>
+          </nav>
         </div>
       </div>
+      <div class="dm-ft-mark" aria-hidden="true">${esc(wb)}</div>
       <div class="dm-fbot">
         <span>© ${new Date().getFullYear()} ${esc(wb)} · ${devCreditHtml}</span>
         <div class="dm-flegal">
           <button type="button" onclick="landOpenLegal('privacy')">${esc(T('Privacy Policy', 'ግላዊነት'))}</button>
           <button type="button" onclick="landOpenLegal('terms')">${esc(T('Terms', 'ደንቦች'))}</button>
           <button type="button" onclick="landOpenLegal('prohibited')">${esc(T('Prohibited Items', 'የማይደርሱ ዕቃዎች'))}</button>
-          <button type="button" onclick="setLang(S.lang==='am'?'en':'am')">${S.lang === 'am' ? 'English' : 'አማርኛ'}</button>
+          <button type="button" class="dm-ft-util" onclick="setLang(S.lang==='am'?'en':'am')">${S.lang === 'am' ? 'English' : 'አማርኛ'}</button>
+          <button type="button" class="dm-ft-util" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="${esc(T('Back to top', 'ወደ ላይ ተመለስ'))}">${esc(T('Top', 'ወደ ላይ'))} ↑</button>
         </div>
       </div>
     </footer>`;
