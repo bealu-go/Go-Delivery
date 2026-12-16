@@ -425,28 +425,116 @@ html[data-theme="light"] .dm-ride-sky{fill:#E4ECF8;opacity:.8}
 .dm-faq-soon{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
 .dm-faq-soon-lbl{font-weight:600;color:var(--w-ink)}
 
-/* Android App Showcase Box */
-.dm-apk-box{background:linear-gradient(125deg,rgba(25,113,229,.09) 0%,var(--w-surf) 52%,rgba(232,113,18,.11) 100%);border:1px solid var(--ora-bdr);border-radius:22px;padding:24px;display:grid;grid-template-columns:1fr;gap:20px;align-items:center}
-@media(min-width:860px){.dm-apk-box{grid-template-columns:1.3fr .7fr;padding:30px}}
+/* Mobile App & Telegram — Cardless Split + Cropped Animated Phone Preview */
+.dm-app-split{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;align-items:center}
+@media(min-width:880px){.dm-app-split{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:56px}}
+.dm-app-copy{min-width:0}
+.dm-app-copy h2{font-family:var(--font-disp);font-size:clamp(24px,3.2vw,34px);line-height:1.15;margin:0 0 12px;color:var(--w-ink);text-wrap:balance}
+.dm-app-copy p{margin:0;color:var(--w-mut);font-size:15px;line-height:1.62;max-width:52ch}
+.dm-app-pts{list-style:none;margin:20px 0 24px;padding:0;display:grid;gap:10px}
+.dm-app-pts li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--w-ink);line-height:1.5}
+.dm-app-pts svg{color:var(--ora-ink);flex:none;margin-top:2px}
+.dm-app-note{margin-top:12px;font-size:12.5px;color:var(--w-mut)}
+.dm-app-stage{position:relative;display:flex;justify-content:center;padding-top:4px;--app-dur:8.4s}
+.dm-app-glow{position:absolute;inset:10% 12% 14%;border-radius:50%;background:radial-gradient(circle at 38% 36%,rgba(25,113,229,.16),transparent 62%),radial-gradient(circle at 68% 58%,rgba(232,113,18,.15),transparent 62%);filter:blur(26px);pointer-events:none}
+html[data-theme="light"] .dm-app-glow{opacity:.55}
+.dm-device{position:relative;width:100%;max-width:316px;padding:10px 10px 0;border-radius:36px 36px 0 0;background:linear-gradient(180deg,var(--w-surf2),var(--w-surf));border:1px solid var(--w-bdr-strong);border-bottom:0;box-shadow:0 20px 50px rgba(3,8,20,.28);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%)}
+html[data-theme="light"] .dm-device{background:linear-gradient(180deg,#E8EEF7,#F3F7FC);box-shadow:0 20px 44px rgba(15,23,42,.10)}
+.dm-device-scr{background:var(--w-bg);border:1px solid var(--w-bdr);border-bottom:0;border-radius:27px 27px 0 0;padding:12px 14px 44px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.dm-device-top{display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--w-mut);padding:0 4px}
+.dm-device-cam{width:10px;height:10px;border-radius:50%;background:var(--w-surf2);border:1px solid var(--w-bdr-strong)}
+.dm-device-hd{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 8px;border-bottom:1px solid var(--w-bdr)}
+.dm-device-brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-disp);font-size:13px;font-weight:800;color:var(--w-ink);letter-spacing:-.01em}
+.dm-device-brand img{width:22px;height:22px;border-radius:6px;display:block}
+.dm-device-city{font-size:11px;font-weight:700;color:var(--ok-ink);display:inline-flex;align-items:center;gap:5px}
+.dm-device-city::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.dm-notif-slot{position:relative;height:64px}
+.dm-notif{position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--w-surf);border:1px solid var(--w-bdr-strong);box-shadow:0 8px 20px rgba(3,8,20,.14);opacity:0}
+html[data-theme="light"] .dm-notif{box-shadow:0 8px 18px rgba(15,23,42,.07)}
+.dm-notif-ico{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}
+.dm-notif-ico.ora{background:var(--ora-soft);color:var(--ora-ink)}
+.dm-notif-ico.acc{background:var(--acc-soft);color:var(--acc-ink)}
+.dm-notif-ico.ok{background:var(--ok-tint);color:var(--ok-ink)}
+.dm-notif-txt{min-width:0;display:flex;flex-direction:column;gap:2px}
+.dm-notif-txt b{font-size:12.5px;font-weight:800;color:var(--w-ink);line-height:1.2}
+.dm-notif-txt span{font-size:11.5px;color:var(--w-mut);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-notif.n1{animation:dmNotif1 var(--app-dur) ease-out infinite}
+.dm-notif.n2{animation:dmNotif2 var(--app-dur) ease-out infinite}
+.dm-notif.n3{animation:dmNotif3 var(--app-dur) ease-out infinite}
+.dm-mini-ord{background:var(--w-surf);border:1px solid var(--w-bdr);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.dm-mini-ord-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dm-mini-ord-hd b{font-size:13px;font-weight:800;color:var(--w-ink)}
+.dm-mini-ord-hd span{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--ora-ink)}
+.dm-mini-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.dm-mini-seg{height:5px;border-radius:999px;background:var(--w-bdr-strong);overflow:hidden;position:relative}
+.dm-mini-seg::after{content:'';position:absolute;inset:0;border-radius:999px;transform-origin:left center;transform:scaleX(0)}
+.dm-mini-seg.s1::after{background:var(--ora-fill);animation:dmBar1 var(--app-dur) ease-out infinite}
+.dm-mini-seg.s2::after{background:var(--acc-fill);animation:dmBar2 var(--app-dur) ease-out infinite}
+.dm-mini-seg.s3::after{background:var(--ok);animation:dmBar3 var(--app-dur) ease-out infinite}
+.dm-mini-lbls{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:10.5px;font-weight:700;color:var(--w-mut)}
+.dm-mini-lbls span:nth-child(2){text-align:center}
+.dm-mini-lbls span:nth-child(3){text-align:right}
+.dm-mini-saved{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--w-bdr);background:var(--w-surf);font-size:12px;color:var(--w-mut)}
+.dm-mini-saved b{color:var(--w-ink);font-weight:700}
+@keyframes dmNotif1{
+  0%,2%{opacity:0;transform:translateY(-8px) scale(.98)}
+  6%,30%{opacity:1;transform:translateY(0) scale(1)}
+  34%,100%{opacity:0;transform:translateY(6px) scale(.98)}
+}
+@keyframes dmNotif2{
+  0%,33%{opacity:0;transform:translateY(-8px) scale(.98)}
+  38%,63%{opacity:1;transform:translateY(0) scale(1)}
+  67%,100%{opacity:0;transform:translateY(6px) scale(.98)}
+}
+@keyframes dmNotif3{
+  0%,66%{opacity:0;transform:translateY(-8px) scale(.98)}
+  71%,94%{opacity:1;transform:translateY(0) scale(1)}
+  98%,100%{opacity:0;transform:translateY(6px) scale(.98)}
+}
+@keyframes dmBar1{0%,2%{transform:scaleX(0)}8%,95%{transform:scaleX(1)}99%,100%{transform:scaleX(0)}}
+@keyframes dmBar2{0%,34%{transform:scaleX(0)}42%,95%{transform:scaleX(1)}99%,100%{transform:scaleX(0)}}
+@keyframes dmBar3{0%,67%{transform:scaleX(0)}75%,95%{transform:scaleX(1)}99%,100%{transform:scaleX(0)}}
 
-/* Partner Split */
-.dm-partner-box{background:var(--w-surf);border:1px solid var(--w-bdr);border-radius:22px;padding:24px;display:grid;grid-template-columns:1fr;gap:24px;align-items:center}
-@media(min-width:860px){.dm-partner-box{grid-template-columns:1.1fr .9fr;padding:32px}}
-.dm-partner-feats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media(max-width:460px){.dm-partner-feats{grid-template-columns:1fr}}
-.dm-partner-feats .dm-wcard{background:var(--w-bg);padding:16px}
-.dm-chk{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none}
-.dm-chk li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--w-mut);line-height:1.5}
-.dm-chk li span.ck{color:var(--ora);flex:none;margin-top:2px}
+/* Partner Dual-Track Split (Shops vs Riders — zero nested cards) */
+.dm-tracks{display:grid;grid-template-columns:1fr;gap:36px}
+@media(min-width:820px){.dm-tracks{grid-template-columns:1fr 1fr;gap:48px}}
+.dm-track{position:relative;display:flex;flex-direction:column;padding:24px 0 4px;border-top:2px solid var(--acc);overflow:hidden}
+.dm-track-rider{border-top-color:var(--ora)}
+.dm-track::before{content:"";position:absolute;inset:0 0 auto 0;height:140px;background:radial-gradient(ellipse 75% 100% at 18% 0%,rgba(59,130,246,.08),transparent 72%);pointer-events:none}
+.dm-track-rider::before{background:radial-gradient(ellipse 75% 100% at 18% 0%,rgba(249,115,22,.08),transparent 72%)}
+:root[data-theme="light"] .dm-track::before{background:radial-gradient(ellipse 75% 100% at 18% 0%,rgba(29,99,216,.06),transparent 72%)}
+:root[data-theme="light"] .dm-track-rider::before{background:radial-gradient(ellipse 75% 100% at 18% 0%,rgba(194,65,12,.06),transparent 72%)}
+@media(min-width:820px){.dm-track{padding:28px 0 8px}}
+.dm-track-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.dm-track-role{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-ink)}
+.dm-track-rider .dm-track-role{color:var(--ora-ink)}
+.dm-track-meta{font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--w-mut)}
+.dm-track h3{margin:0 0 8px;font-size:clamp(20px,2.4vw,24px);line-height:1.2;letter-spacing:-.02em;color:var(--w-ink);max-width:24ch}
+.dm-track-lead{margin:0 0 18px;font-size:14.5px;line-height:1.58;color:var(--w-mut);max-width:46ch}
+.dm-track-pts{display:grid;gap:11px;margin:0;padding:0;list-style:none}
+.dm-track-pts li{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.52;color:var(--w-mut)}
+.dm-track-pts li b{color:var(--w-ink);font-weight:700}
+.dm-track-pts .ck{color:var(--acc-ink);flex:none;margin-top:2px;display:inline-flex}
+.dm-track-rider .dm-track-pts .ck{color:var(--ora-ink)}
+.dm-track-act{margin-top:auto;padding-top:22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 
-/* FAQ Accordion */
-.dm-faq{max-width:820px;margin:0 auto;display:grid;gap:10px}
-.dm-fitem{background:var(--w-surf);border:1px solid var(--w-bdr);border-radius:14px;overflow:hidden}
-.dm-fq{width:100%;background:transparent;color:var(--w-ink);border:0;padding:16px 18px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;font-size:15px;font-weight:700;border-radius:0}
-.dm-fq:hover{background:var(--w-surf2);filter:none}
-.dm-fq-ico{color:var(--ora);font-size:20px;line-height:1;flex:none}
-.dm-fa{padding:0 18px 16px;font-size:14px;color:var(--w-mut);line-height:1.6}
-.dm-faq-more{text-align:center;margin-top:12px}
+/* FAQ Editorial Split (cardless hairline accordion) */
+.dm-faq-split{display:grid;grid-template-columns:1fr;gap:28px;align-items:start}
+@media(min-width:900px){.dm-faq-split{grid-template-columns:.78fr 1.22fr;gap:56px}}
+.dm-faq-intro h2{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.12;letter-spacing:-.025em;color:var(--w-ink);max-width:16ch}
+.dm-faq-intro p{margin:0;font-size:15px;line-height:1.62;color:var(--w-mut);max-width:34ch}
+body.dm-web-on a.dm-faq-jump{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:14px;font-weight:700;color:var(--acc-ink);text-decoration:none;min-height:40px}
+body.dm-web-on a.dm-faq-jump:hover{text-decoration:underline}
+.dm-faq{display:flex;flex-direction:column}
+.dm-fitem{border-bottom:1px solid rgba(140,200,255,.07)}
+:root[data-theme="light"] .dm-fitem{border-bottom-color:rgba(15,23,42,.07)}
+.dm-fitem:last-child{border-bottom:0}
+.dm-fq{width:100%;background:transparent;color:var(--w-ink);border:0;padding:18px 4px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;font-size:15.5px;font-weight:700;line-height:1.4;border-radius:0;transition:color .16s ease}
+.dm-fq:hover{color:var(--acc-ink);filter:none}
+.dm-fq-ico{color:var(--ora-ink);width:22px;height:22px;display:inline-grid;place-items:center;flex:none;transition:transform .2s var(--ease)}
+.dm-fq[aria-expanded="true"] .dm-fq-ico{transform:rotate(45deg)}
+.dm-fa{padding:0 36px 18px 4px;font-size:14.5px;color:var(--w-mut);line-height:1.65;max-width:62ch}
+.dm-faq-more{margin-top:18px}
 
 /* Legal Modal Content */
 .dm-legal-body{max-height:58vh;overflow:auto;padding-right:4px;margin:10px 0 0;display:grid;gap:12px;text-align:left}
@@ -1556,67 +1644,158 @@ body.dm-web-on a.dm-dev-link:hover{color:var(--ora-ink)!important}
       </div>
     </section>
 
-    <section class="dm-sec" id="dm-partner">
-      <div class="dm-partner-box">
-        <div>
-          <div class="dm-sec-ey">${esc(T('Partner With Us', 'ከእኛ ጋር አጋር ይሁኑ'))}</div>
-          <h2 style="margin:0 0 10px;font-size:clamp(22px,3vw,28px);color:var(--w-ink)">${esc(T('Grow your shop or deliver with ' + wb, 'ንግድዎን ወይም ገቢዎን ከ ' + wb + ' ጋር ያሳድጉ'))}</h2>
-          <p style="margin:0 0 16px;color:var(--w-mut);font-size:15px;line-height:1.6">${esc(T('Restaurants, grocery stores, retail shops, and local riders in Durame can onboard directly online in minutes — no dedicated delivery fleet required.', 'በዱራሜ ያሉ ምግብ ቤቶች፣ ግሮሰሪዎች፣ ልዩ ልዩ ሱቆች እና አድራሾች በጥቂት ደቂቃዎች መመዝገብ ይችላሉ።'))}</p>
-          <ul class="dm-chk">
-            <li><span class="ck">${ico('check', 16)}</span><span><b>01. ${esc(T('Apply:', 'ያመልክቱ:'))}</b> ${esc(T('Register your shop name, category, and Durame location online in 2 minutes.', 'የሱቅዎን ስም፣ ምድብ እና በዱራሜ ያሉበትን ቦታ በ2 ደቂቃ ውስጥ ያስመዝግቡ።'))}</span></li>
-            <li><span class="ck">${ico('check', 16)}</span><span><b>02. ${esc(T('Review & Menu:', 'ማረጋገጫ:'))}</b> ${esc(T('Our team verifies your shop, sets up menu photos, and activates your store.', 'ቡድናችን ሱቅዎን አይቶ ያጸድቃል፤ የምግብ ፎቶዎችንም ያዘጋጃል።'))}</span></li>
-            <li><span class="ck">${ico('check', 16)}</span><span><b>03. ${esc(T('Go Live:', 'ስራ ይጀምሩ:'))}</b> ${esc(T('Receive orders automatically while our riders handle every delivery across town.', 'ትዕዛዝ ሲመጣ ወዲያውኑ ይደርስዎታል፤ አድራሾቻችንም ያደርሱልዎታል።'))}</span></li>
+    <section class="dm-sec dm-band" id="dm-coverage-sec">
+      ${renderCoverageInfo()}
+    </section>
+
+    <section class="dm-sec" id="dm-app">
+      <div class="dm-app-split">
+        <div class="dm-app-copy">
+          <div class="dm-sec-ey">${esc(ios ? T('iPhone & iPad · Coming Soon', 'ለiPhone እና iPad · በቅርቡ') : T('Android & Telegram', 'አንድሮይድ እና ቴሌግራም'))}</div>
+          <h2>${esc(ios ? T('iOS app coming soon — order on web, Telegram, or phone', 'የiOS መተግበሪያ በቅርቡ — በድረ-ገጽ፣ በቴሌግራም ወይም በስልክ ይዘዙ') : T('Order from your phone, your way', 'ከስልክዎ በሚመችዎ መንገድ ይዘዙ'))}</h2>
+          <p>${esc(ios ? T('Our dedicated iPhone app is on the way. Until then, order anytime right here on the website, via @' + botUser + ' on Telegram, or by calling our Durame team.', 'ለiPhone የሚሆነው መተግበሪያችን በቅርቡ ይለቀቃል። እስከዚያው በዚህ ድረ-ገጽ፣ በቴሌግራም (@' + botUser + ') ወይም በስልክ በቀጥታ ማዘዝ ይችላሉ።') : T('Install the Android app for saved Durame addresses and instant delivery alerts, or order straight through @' + botUser + ' on Telegram with nothing to install.', 'የተቀመጡ የዱራሜ አድራሻዎችን እና ፈጣን ማሳወቂያዎችን ለማግኘት የአንድሮይድ መተግበሪያውን ይጫኑ — ወይም ምንም ሳይጭኑ በቴሌግራም @' + botUser + ' ይዘዙ።'))}</p>
+          <ul class="dm-app-pts">
+            <li>${ico('check', 16)}<span>${esc(T('Saved Durame addresses & one-tap repeat orders', 'የተቀመጡ የዱራሜ አድራሻዎች እና ፈጣን ድጋሚ ትዕዛዝ'))}</span></li>
+            <li>${ico('check', 16)}<span>${esc(T('Live rider notifications and 4-digit handover PIN', 'ቀጥታ የአድራሽ ማሳወቂያ እና ባለ 4-አሃዝ መረከቢያ ኮድ'))}</span></li>
+            <li>${ico('check', 16)}<span>${esc(T('Zero-install ordering anytime on @' + botUser, 'ምንም ሳይጭኑ በማንኛውም ሰዓት በ @' + botUser + ' ይዘዙ'))}</span></li>
           </ul>
-          <div class="dm-cta-row" style="margin-top:20px;margin-bottom:0">
-            <button type="button" class="dm-btn-pri" onclick="S.gate='mreg';draw();scrollTo(0,0)">${esc(T('Register Your Shop', 'ሱቅዎን ያስመዝግቡ'))}</button>
-            <button type="button" class="dm-btn-sec" onclick="landScroll('dm-contact')">${esc(T('Apply as a Rider', 'አድራሽ ለመሆን ያመልክቱ'))}</button>
+          <div class="dm-cta-row">
+            <button type="button" class="dm-btn-ora" onclick="installApp()">${ico(ios ? 'send' : 'download', 16)} ${esc(ios ? iosCta : T('Download Android App', 'የአንድሮይድ መተግበሪያ አውርድ'))}</button>
+            ${ios ? `<a class="dm-btn-pri" style="text-decoration:none" href="tel:${SOCIAL.phones[0]}">${ico('headphones', 16)} ${esc(T('Call', 'ይደውሉ'))} ${SOCIAL.phones[0]}</a>` : ''}
+            ${botHref
+              ? `<button type="button" class="dm-btn-sec" data-href="${esc(botHref)}" onclick="openTgSheet(this.dataset.href)">${ico('send', 16)} ${esc(T('Open Telegram Bot', 'ቴሌግራም ቦት ክፈት'))}</button>`
+              : `<a class="dm-btn-sec" href="https://t.me/${encodeURIComponent(botUser)}" target="_blank" rel="noopener noreferrer">${ico('send', 16)} ${esc(T('Open Telegram Bot', 'ቴሌግራም ቦት ክፈት'))}</a>`}
+          </div>
+          ${ios ? '' : `<div class="dm-app-note">${esc(T('Official Android APK · Direct install for any Android phone', 'ኦፊሴላዊ የአንድሮይድ APK · በማንኛውም አንድሮይድ ስልክ ላይ ይሰራል'))}</div>`}
+        </div>
+        <div class="dm-app-stage" aria-hidden="true">
+          <div class="dm-app-glow"></div>
+          <div class="dm-device">
+            <div class="dm-device-scr">
+              <div class="dm-device-top">
+                <span>9:41</span>
+                <span class="dm-device-cam"></span>
+                <span>5G · 94%</span>
+              </div>
+              <div class="dm-device-hd">
+                <span class="dm-device-brand"><img src="icon-192.png" alt="" width="22" height="22" decoding="async">${esc(wb)}</span>
+                <span class="dm-device-city">${esc(T('Durame', 'ዱራሜ'))}</span>
+              </div>
+              <div class="dm-notif-slot">
+                <div class="dm-notif n1">
+                  <span class="dm-notif-ico ora">${ico('check', 16)}</span>
+                  <span class="dm-notif-txt">
+                    <b>${esc(T('Order accepted', 'ትዕዛዝ ተቀባይነት አገኘ'))}</b>
+                    <span>${esc(T('Kitchen is preparing your meal', 'ምግብዎ በመዘጋጀት ላይ ነው'))}</span>
+                  </span>
+                </div>
+                <div class="dm-notif n2">
+                  <span class="dm-notif-ico acc">${ico('bike', 16)}</span>
+                  <span class="dm-notif-txt">
+                    <b>${esc(T('Rider on the way', 'አድራሹ በመንገድ ላይ ነው'))}</b>
+                    <span>${esc(T('Live map active · Circle, Durame', 'ቀጥታ ካርታ · አደባባይ፣ ዱራሜ'))}</span>
+                  </span>
+                </div>
+                <div class="dm-notif n3">
+                  <span class="dm-notif-ico ok">${ico('shield', 16)}</span>
+                  <span class="dm-notif-txt">
+                    <b>${esc(T('Arriving at your door', 'በርዎ ላይ ደርሷል'))}</b>
+                    <span>${esc(T('PIN 4829 · Pay cash at door', 'ኮድ 4829 · ሲደርስ በጥሬ ገንዘብ'))}</span>
+                  </span>
+                </div>
+              </div>
+              <div class="dm-mini-ord">
+                <div class="dm-mini-ord-hd">
+                  <b>Success Restaurant</b>
+                  <span>${esc(T('ETB 30 fee', '30 ብር ማድረሻ'))}</span>
+                </div>
+                <div class="dm-mini-bars">
+                  <span class="dm-mini-seg s1"></span>
+                  <span class="dm-mini-seg s2"></span>
+                  <span class="dm-mini-seg s3"></span>
+                </div>
+                <div class="dm-mini-lbls">
+                  <span>${esc(T('Preparing', 'በመዘጋጀት ላይ'))}</span>
+                  <span>${esc(T('On the way', 'በመንገድ ላይ'))}</span>
+                  <span>${esc(T('At door', 'በር ላይ'))}</span>
+                </div>
+              </div>
+              <div class="dm-mini-saved">
+                <span>${esc(T('Saved address', 'የተቀመጠ አድራሻ'))}</span>
+                <b>${esc(T('Circle, Durame', 'አደባባይ፣ ዱራሜ'))}</b>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="dm-partner-feats">
-          <div class="dm-wcard dm-feat-only"><div class="dm-icobox">${ico('bike', 20)}</div><h3>${esc(T('Rider Fleet Included', 'ዝግጁ አድራሾች'))}</h3></div>
-          <div class="dm-wcard dm-feat-only"><div class="dm-icobox ora">${ico('wallet', 20)}</div><h3>${esc(T('Clear Payout Statements', 'ግልጽ የሂሳብ ዝርዝር'))}</h3></div>
-          <div class="dm-wcard dm-feat-only"><div class="dm-icobox">${ico('bell', 20)}</div><h3>${esc(T('Instant Order Alerts', 'ፈጣን የትዕዛዝ ማሳወቂያ'))}</h3></div>
-          <div class="dm-wcard dm-feat-only"><div class="dm-icobox ora">${ico('award', 20)}</div><h3>${esc(T('Ratings & Repeat Orders', 'ደረጃና ተደጋጋሚ ትዕዛዝ'))}</h3></div>
+      </div>
+    </section>
+
+    <section class="dm-sec dm-band" id="dm-partner">
+      <div class="dm-sec-hd">
+        <div class="dm-sec-ey">${esc(T('For Businesses & Riders', 'ለባለሱቆች እና ለአድራሾች'))}</div>
+        <h2>${esc(T('Partner with ' + wb + ' in Durame', 'በዱራሜ ከ ' + wb + ' ጋር ይስሩ'))}</h2>
+        <p>${esc(T('Join Durame’s local delivery network — whether you run a shop or ride a motorbike around town.', 'በዱራሜ ሱቅ ቢኖርዎትም ሆነ በሞተር ማድረስ ቢፈልጉ በቀላሉ ይቀላቀሉ።'))}</p>
+      </div>
+      <div class="dm-tracks">
+        <div class="dm-track dm-track-shop">
+          <div class="dm-track-top">
+            <span class="dm-track-role">${ico('briefcase', 15)} ${esc(T('Shops & Restaurants', 'ሱቆች እና ምግብ ቤቶች'))}</span>
+            <span class="dm-track-meta">${esc(T('2-min signup', 'የ2 ደቂቃ ምዝገባ'))}</span>
+          </div>
+          <h3>${esc(T('Reach customers across Durame without your own fleet', 'የራስዎ አድራሽ ሳያስፈልግዎት በመላው ዱራሜ ይሽጡ'))}</h3>
+          <p class="dm-track-lead">${esc(T('Restaurants, bakeries, grocers, and local retail shops can onboard online and start taking orders fast.', 'ምግብ ቤቶች፣ ኬክ ቤቶች፣ ግሮሰሪዎች እና ሱቆች በኦንላይን ተመዝግበው ወዲያውኑ ትዕዛዝ መቀበል ይችላሉ።'))}</p>
+          <ul class="dm-track-pts">
+            <li><span class="ck">${ico('check', 15)}</span><span><b>${esc(T('Menu setup included:', 'የሜኑ ዝግጅት:'))}</b> ${esc(T('We verify your shop, prepare menu photos, and activate your store.', 'ሱቅዎን አረጋግጠን የምግብ ፎቶዎችን አዘጋጅተን ወደ ስራ እናስገባለን።'))}</span></li>
+            <li><span class="ck">${ico('check', 15)}</span><span><b>${esc(T('Riders dispatched automatically:', 'ዝግጁ አድራሾች:'))}</b> ${esc(T('Orders alert your phone while our riders handle pickup and delivery.', 'ትዕዛዝ ሲመጣ ወዲያውኑ ይደርስዎታል፤ አድራሾቻችንም ያደርሱልዎታል።'))}</span></li>
+            <li><span class="ck">${ico('check', 15)}</span><span><b>${esc(T('Clear payout statements:', 'ግልጽ የሂሳብ ዝርዝር:'))}</b> ${esc(T('Track every completed order, customer rating, and settlement in one place.', 'እያንዳንዱን ትዕዛዝ፣ የደንበኛ ደረጃ እና ሂሳብ በግልጽ ይከታተሉ።'))}</span></li>
+          </ul>
+          <div class="dm-track-act">
+            <button type="button" class="dm-btn-pri" onclick="S.gate='mreg';draw();scrollTo(0,0)">${esc(T('Register Your Shop', 'ሱቅዎን ያስመዝግቡ'))}</button>
+          </div>
+        </div>
+        <div class="dm-track dm-track-rider">
+          <div class="dm-track-top">
+            <span class="dm-track-role">${ico('bike', 15)} ${esc(T('Durame Riders', 'የዱራሜ አድራሾች'))}</span>
+            <span class="dm-track-meta">${esc(T('Flexible shifts', 'በሚመችዎት ሰዓት'))}</span>
+          </div>
+          <h3>${esc(T('Deliver around town and earn on every trip', 'በከተማው እያደረሱ በእያንዳንዱ ጉዞ ገቢ ያግኙ'))}</h3>
+          <p class="dm-track-lead">${esc(T('Ride short, predictable Durame routes with clear distance earnings and simple cash handover.', 'በዱራሜ አጫጭር መንገዶች በግልጽ የጉዞ ክፍያ እና ቀላል የርክክብ ስርዓት ይስሩ።'))}</p>
+          <ul class="dm-track-pts">
+            <li><span class="ck">${ico('check', 15)}</span><span><b>${esc(T('Short town routes:', 'አጫጭር መንገዶች:'))}</b> ${esc(T('Quick pickups from local kitchens and shops to nearby Durame neighborhoods.', 'ከዱራሜ ምግብ ቤቶች እና ሱቆች ወደ ቅርብ ሰፈሮች ፈጣን ማድረስ።'))}</span></li>
+            <li><span class="ck">${ico('check', 15)}</span><span><b>${esc(T('Transparent trip fees:', 'ግልጽ የጉዞ ገቢ:'))}</b> ${esc(T('Clear distance-based delivery fees tracked on every completed drop-off.', 'ለእያንዳንዱ የርቀት ማድረስ ግልጽ የክፍያ ዝርዝር።'))}</span></li>
+            <li><span class="ck">${ico('check', 15)}</span><span><b>${esc(T('Live map & handover PIN:', 'ቀጥታ ካርታ እና ኮድ:'))}</b> ${esc(T('Built-in route pins and 4-digit code confirmation for safe cash collection.', 'የደንበኛ ቦታ ካርታ እና ባለ 4-አሃዝ የመረከቢያ ኮድ።'))}</span></li>
+          </ul>
+          <div class="dm-track-act">
+            <button type="button" class="dm-btn-sec" onclick="landScrollContact('Become a Rider')">${esc(T('Apply as a Rider', 'አድራሽ ለመሆን ያመልክቱ'))}</button>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="dm-sec" id="dm-faq">
-      <div class="dm-sec-hd">
-        <div class="dm-sec-ey">${esc(T('Common Questions', 'የተለመዱ ጥያቄዎች'))}</div>
-        <h2>${esc(T('Answers for customers & partners', 'ለደንበኞችና ለባለሱቆች መልሶች'))}</h2>
-      </div>
-      <div class="dm-faq">
-        ${(S.landFaqAll ? faqs : faqs.slice(0, 5)).map((item, i) => {
-          const open = faqIdx === i;
-          return `<div class="dm-fitem">
-            <button type="button" class="dm-fq" aria-expanded="${open}" onclick="landToggleFaq(${i})">
-              <span>${esc(item.q)}</span>
-              <span class="dm-fq-ico" aria-hidden="true">${open ? '×' : '+'}</span>
-            </button>
-            ${open ? `<div class="dm-fa">${item.html ? item.html : esc(item.a)}</div>` : ''}
-          </div>`;
-        }).join('')}
-      </div>
-      ${faqs.length > 5 ? `<div class="dm-faq-more"><button type="button" class="dm-btn-sec" style="min-height:40px;padding:8px 16px;font-size:13px" onclick="S.landFaqAll=!S.landFaqAll;draw()">${esc(S.landFaqAll ? T('Show fewer questions', 'ጥቂት ጥያቄዎችን አሳይ') : T(`Show all ${faqs.length} questions`, `ሁሉንም ${faqs.length} ጥያቄዎች ይዩ`))}</button></div>` : ''}
-    </section>
-
-    <section class="dm-sec" id="dm-app">
-      <div class="dm-apk-box">
-        <div>
-          <div class="dm-sec-ey">${esc(ios ? T('iPhone & iPad · Coming Soon', 'ለiPhone እና iPad · በቅርቡ') : T('Official Android App', 'ትክክለኛው የአንድሮይድ መተግበሪያ'))}</div>
-          <h2 style="margin:0 0 8px;font-size:clamp(22px,3vw,30px);color:var(--w-ink)">${esc(ios ? T('App for iOS soon — order via Call or Telegram', 'የiOS መተግበሪያ በቅርቡ — በስልክ ወይም በቴሌግራም ይዘዙ') : T('Download ' + wb + ' for Android', wb + ' ን በአንድሮይድ ስልክዎ ያውርዱ'))}</h2>
-          <p style="margin:0 0 16px;font-size:14.5px;color:var(--w-mut);line-height:1.6">${esc(ios ? T('Our dedicated iPhone app is coming soon. Meanwhile on iOS, you can order anytime on this website, directly through our Telegram Bot, or by calling our team directly.', 'ለiPhone የሚሆነው መተግበሪያችን በቅርቡ ይለቀቃል። እስከዚያው ድረስ በዚህ ድረ-ገጽ፣ በቴሌግራም ቦታችን ወይም በስልክ በቀጥታ ወዲያውኑ ማዘዝ ይችላሉ።') : T('Install the dedicated Android app for faster checkout, saved Durame addresses, live order notifications, and native performance.', 'ፈጣን ትዕዛዝ፣ የተቀመጡ አድራሻዎችና ቀጥታ የትዕዛዝ ማሳወቂያ ለማግኘት የአንድሮይድ መተግበሪያውን በቀጥታ ያውርዱ።'))}</p>
-          <div class="dm-cta-row" style="margin-bottom:0">
-            <button type="button" class="dm-btn-ora" onclick="installApp()">${ico(ios ? 'send' : 'download', 16)} ${esc(ios ? iosCta : T('Download App', 'መተግበሪያውን ያውርዱ'))}</button>
-            ${ios ? `<a class="dm-btn-pri" style="text-decoration:none" href="tel:${SOCIAL.phones[0]}">${ico('headphones', 16)} ${esc(T('Call', 'ይደውሉ'))} ${SOCIAL.phones[0]}</a>` : ''}
-            ${botHref ? `<button type="button" class="dm-btn-sec" data-href="${esc(botHref)}" onclick="openTgSheet(this.dataset.href)">${ico('send', 16)} ${esc(T('Telegram Bot', 'ቴሌግራም ቦት'))}</button>` : ''}
-          </div>
+      <div class="dm-faq-split">
+        <div class="dm-faq-intro">
+          <div class="dm-sec-ey">${esc(T('Common Questions', 'የተለመዱ ጥያቄዎች'))}</div>
+          <h2>${esc(T('Answers for customers & partners', 'ለደንበኞችና ለባለሱቆች መልሶች'))}</h2>
+          <p>${esc(T('Quick details on delivery speed, distance fees, cancellations, and partnering with us in Durame.', 'ስለ ማድረስ ፍጥነት፣ የርቀት ክፍያ፣ ትዕዛዝ ስረዛ እና በዱራሜ አጋር ስለመሆን ፈጣን መልሶች።'))}</p>
+          <a class="dm-faq-jump" href="#dm-contact" onclick="landScroll('dm-contact');return false">${esc(T('Still have a question? Reach our team →', 'ተጨማሪ ጥያቄ አለዎት? ያግኙን →'))}</a>
         </div>
-        <div style="text-align:center">
-          <img src="icon-192.png" alt="${esc(wb)} Mobile App" width="84" height="84" decoding="async" style="border-radius:20px;border:2px solid rgba(232,113,18,.42);box-shadow:0 10px 26px rgba(15,23,42,.14)">
-          <div style="margin-top:10px;font-size:13px;font-weight:700;color:var(--w-ink)">${esc(wb)}</div>
-          <div style="font-size:12px;color:var(--w-mut)">${esc(ios ? iosCta : T('Official Android app', 'ኦፊሴላዊ የአንድሮይድ መተግበሪያ'))}</div>
+        <div>
+          <div class="dm-faq">
+            ${(S.landFaqAll ? faqs : faqs.slice(0, 5)).map((item, i) => {
+              const open = faqIdx === i;
+              const btnId = 'dm-faq-btn-' + i;
+              const panelId = 'dm-faq-panel-' + i;
+              return `<div class="dm-fitem">
+                <button type="button" id="${btnId}" class="dm-fq" aria-expanded="${open}" aria-controls="${panelId}" onclick="landToggleFaq(${i})">
+                  <span>${esc(item.q)}</span>
+                  <span class="dm-fq-ico" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg></span>
+                </button>
+                ${open ? `<div id="${panelId}" class="dm-fa" role="region" aria-labelledby="${btnId}">${item.html ? item.html : esc(item.a)}</div>` : ''}
+              </div>`;
+            }).join('')}
+          </div>
+          ${faqs.length > 5 ? `<div class="dm-faq-more"><button type="button" class="dm-btn-sec" style="min-height:44px;padding:8px 18px;font-size:13.5px" onclick="S.landFaqAll=!S.landFaqAll;draw()">${esc(S.landFaqAll ? T('Show fewer questions', 'ጥቂት ጥያቄዎችን አሳይ') : T(`Show all ${faqs.length} questions`, `ሁሉንም ${faqs.length} ጥያቄዎች ይዩ`))}</button></div>` : ''}
         </div>
       </div>
     </section>
