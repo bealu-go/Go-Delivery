@@ -279,21 +279,51 @@ body.dm-web-on .dm-links a.is-active{color:var(--w-ink);background:var(--w-surf2
 .dm-legal-sec b{display:block;font-size:14px;color:var(--r);margin-bottom:4px}
 .dm-legal-sec p{margin:0;font-size:13.5px;color:var(--mut);line-height:1.58}
 
-/* Contact & Socials */
-.dm-cinfo{display:grid;gap:12px}
-.dm-crow{display:flex;align-items:center;gap:14px;background:var(--w-surf);border:1px solid var(--w-bdr);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--w-ink)}
-.dm-crow>div{min-width:0;overflow-wrap:anywhere}
-.dm-crow:hover{border-color:var(--acc);text-decoration:none}
-.dm-cform{background:var(--w-surf);border:1px solid var(--w-bdr);border-radius:20px;padding:22px}
-.dm-cform label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px;color:var(--w-ink)}
-.dm-cform input,.dm-cform select,.dm-cform textarea{width:100%;background:var(--w-bg);border:1px solid var(--w-bdr);color:var(--w-ink);border-radius:11px;padding:10px 13px}
-.dm-socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-.dm-soc{width:44px;height:44px;border-radius:12px;background:var(--w-surf2);border:1px solid var(--w-bdr);color:var(--w-ink);display:inline-grid;place-items:center;text-decoration:none;transition:transform .16s var(--ease),border-color .16s ease,color .16s ease}
-@media(hover:hover){
-  .dm-soc-pill:hover{border-color:var(--ora);color:var(--ora);transform:translateY(-1px);text-decoration:none}
-  .dm-pshop:hover{border-color:var(--acc);transform:translateY(-1px)}
-  .dm-wcard:hover{border-color:var(--acc-bdr);transform:translateY(-2px)}
-  .dm-soc:hover{border-color:var(--ora);color:var(--ora);transform:translateY(-2px);text-decoration:none}
+/* Contact & Socials — Open on Mobile, Framed Closing Band on Desktop */
+.dm-reach-band{position:relative;display:flex;flex-direction:column;gap:22px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+@media(min-width:900px){
+  .dm-reach-band{flex-direction:row;align-items:center;justify-content:space-between;gap:48px;padding:44px 48px;border-radius:24px;border:1px solid rgba(255,255,255,.11);background:radial-gradient(ellipse 55% 75% at 8% 0%,rgba(59,130,246,.045),transparent 65%),radial-gradient(ellipse 50% 70% at 94% 100%,rgba(249,115,22,.035),transparent 65%),#0b1220;overflow:hidden}
+  :root[data-theme="light"] .dm-reach-band{border-color:var(--w-bdr-strong);background:radial-gradient(ellipse 60% 80% at 6% 0%,rgba(29,99,216,.07),transparent 68%),radial-gradient(ellipse 55% 75% at 96% 100%,rgba(194,65,12,.06),transparent 68%),var(--w-surf);box-shadow:0 16px 38px rgba(15,23,42,.05)}
+}
+.dm-reach-main{flex:1 1 auto;min-width:0;max-width:540px}
+.dm-reach-main h2{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.12;letter-spacing:-.025em;color:var(--w-ink)}
+.dm-reach-main p{margin:0 0 20px;font-size:15px;line-height:1.6;color:var(--w-mut)}
+.dm-reach-alt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:14px}
+body.dm-web-on a.dm-reach-sublink{display:inline-flex;align-items:center;gap:7px;min-height:36px;font-size:13.5px;font-weight:600;color:var(--w-mut);text-decoration:none;transition:color .16s ease}
+body.dm-web-on a.dm-reach-sublink.mono{font-family:var(--font-mono)}
+body.dm-web-on a.dm-reach-sublink:hover{color:var(--acc-ink);text-decoration:underline}
+.dm-reach-channels{flex:0 0 auto;width:100%;min-width:0;display:flex;flex-direction:column;gap:12px;margin-top:8px}
+@media(min-width:900px){.dm-reach-channels{flex:0 0 320px;width:auto;margin-top:0}}
+.dm-reach-ch-lbl{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--w-mut)}
+.dm-ch-pills{display:flex;align-items:center;gap:10px}
+body.dm-web-on a.dm-ch-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:44px;height:44px;min-height:44px;padding:0;border-radius:12px;background:var(--w-surf);border:1px solid var(--w-bdr);color:var(--w-ink);font-size:13.5px;font-weight:700;text-decoration:none;transition:border-color .16s ease,color .16s ease,background-color .16s ease}
+body.dm-web-on a.dm-ch-pill span{display:none}
+@media(min-width:900px){
+  .dm-ch-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  body.dm-web-on a.dm-ch-pill{width:auto;height:auto;padding:8px 12px;background:rgba(7,11,20,.62);border-color:rgba(255,255,255,.11)}
+  body.dm-web-on a.dm-ch-pill span{display:inline}
+  :root[data-theme="light"] body.dm-web-on a.dm-ch-pill{background:var(--w-bg);border-color:var(--w-bdr-strong)}
+}
+body.dm-web-on a.dm-ch-pill svg{flex:none;color:var(--w-mut);transition:color .16s ease}
+body.dm-web-on a.dm-ch-pill:hover{border-color:var(--ora-ink);color:var(--w-ink);background:var(--w-surf2);text-decoration:none}
+body.dm-web-on a.dm-ch-pill:hover svg{color:var(--ora-ink)}
+.dm-socials{display:flex;flex-wrap:wrap;gap:10px}
+body.dm-web-on a.dm-soc{width:44px;height:44px;border-radius:12px;background:var(--w-surf2);border:1px solid var(--w-bdr);color:var(--w-ink);display:inline-grid;place-items:center;text-decoration:none;transition:border-color .16s ease,color .16s ease,background-color .16s ease}
+@media(hover:hover) and (pointer:fine){
+  .dm-map-node:hover:not(.on) .dm-mn-pin{stroke:var(--acc-fill);fill:var(--acc-soft)}
+  .dm-map-node:hover:not(.on) .dm-mn-pill{stroke:var(--acc-ring);fill:var(--w-surf2)}
+  .dm-map-node:hover:not(.on) .dm-mn-txt{fill:var(--acc-ink)}
+  .dm-phone-all:hover{background:var(--acc-fill);border-color:var(--acc-fill);color:#fff;filter:none}
+  .dm-cat-cell:hover{background:var(--w-surf)}
+  .dm-cat-cell:hover h3,.dm-cat-cell:hover .dm-cat-go{color:var(--acc-ink)}
+  .dm-cat-cell:hover .dm-cat-go svg{transform:translateX(3px)}
+  .dm-reel-nav:hover:not(.is-hidden){background:var(--w-surf2);border-color:var(--acc-ring);color:var(--acc-ink);transform:translateY(-50%) scale(1.06);filter:none}
+  :root[data-theme="light"] .dm-reel-nav:hover:not(.is-hidden){background:#fff;border-color:var(--acc-fill);color:var(--acc-ink)}
+  .dm-poster-bg{transition:transform .38s var(--ease)}
+  .dm-poster:hover{border-color:rgba(96,165,250,.55);box-shadow:0 16px 34px rgba(15,23,42,.22)}
+  .dm-poster:hover .dm-poster-bg{transform:scale(1.035)}
+  .dm-poster:hover .dm-poster-go{background:var(--ora-fill);border-color:var(--ora-fill);color:#fff;transform:translate(1.5px,-1.5px)}
+  body.dm-web-on a.dm-soc:hover{border-color:var(--ora-ink);color:var(--ora-ink);text-decoration:none}
 }
 
 /* Footer */
@@ -588,6 +618,10 @@ body.dm-web-on a.dm-dev-link:hover{color:var(--ora-ink)!important}
     if (el) el.scrollIntoView({ behavior, block: 'start' });
   };
 
+  window.landScrollContact = function () {
+    landScroll('dm-contact');
+  };
+
   window.landBrowseCategory = function (cat) {
     S.cat = cat || 'All';
     S.observe = true;
@@ -728,39 +762,6 @@ body.dm-web-on a.dm-dev-link:hover{color:var(--ora-ink)!important}
     document.body.append(d);
   };
 
-  window.landSendInquiry = async function (ev) {
-    if (ev) ev.preventDefault();
-    if (S.landSending) return;
-    const nm = ($('#cf_name') && $('#cf_name').value || '').trim();
-    const phn = ph(($('#cf_phone') && $('#cf_phone').value || '').trim());
-    const email = ($('#cf_email') && $('#cf_email').value || '').trim();
-    const kind = ($('#cf_topic') && $('#cf_topic').value) || 'Customer Support';
-    const message = ($('#cf_msg') && $('#cf_msg').value || '').trim();
-    const err = $('#cf_err');
-    if (nm.length < 2) { if (err) err.textContent = T('Please enter your name (2+ characters).', 'እባክዎ ስምዎን ያስገቡ (ቢያንስ 2 ፊደል)።'); return; }
-    if (!/^\d{9,15}$/.test(phn)) { if (err) err.textContent = T('Enter a valid Ethiopian phone number (e.g. 09XXXXXXXX).', 'ትክክለኛ የኢትዮጵያ ስልክ ቁጥር ያስገቡ (ለምሳሌ 09XXXXXXXX)።'); return; }
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { if (err) err.textContent = T('Enter a valid email address or leave it empty.', 'ትክክለኛ ኢሜይል ያስገቡ ወይም ባዶ ይተዉት።'); return; }
-    if (message.length < 4) { if (err) err.textContent = T('Please write a short message.', 'እባክዎ አጭር መልዕክት ይጻፉ።'); return; }
-    if (err) err.textContent = '';
-    S.landSending = true;
-    draw();
-    try {
-      const res = await api('/inquiries', { m: 'POST', b: { kind, name: nm, phone: phn, email, message } });
-      S.landSentRes = {
-        id: res.id,
-        emailed: !!res.emailed,
-        telegramSent: !!res.telegramSent,
-        summary: `[${kind}] ${nm} (${phn}): ${message}`
-      };
-      S.landSentMsg = S.landSentRes.summary;
-      toast(T('Message received by our team!', 'መልዕክትዎ ለቡድናችን ደርሷል!'));
-    } catch (e) {
-      toast(errTxt(e));
-    } finally {
-      S.landSending = false;
-      draw();
-    }
-  };
 
   function havKm(aLat, aLon, bLat, bLon) {
     const R = 6371, r = Math.PI / 180;
@@ -1085,71 +1086,28 @@ body.dm-web-on a.dm-dev-link:hover{color:var(--ora-ink)!important}
     </section>
 
     <section class="dm-sec" id="dm-contact">
-      <div class="dm-sec-hd">
-        <div class="dm-sec-ey">${esc(T('Contact & Social Channels', 'አድራሻና ማህበራዊ ገጾች'))}</div>
-        <h2>${esc(T('Reach us directly in Durame', 'በዱራሜ በቀጥታ ያግኙን'))}</h2>
-        <p>${esc(T('Order by phone, ask for order updates or cancellations, send feedback, or apply as a shop or rider — prompt response daily 7:30 AM – 10:00 PM.', 'በስልክ ይዘዙ፣ ስለ ትዕዛዝ ወይም ስረዛ ይጠይቁ፣ አስተያየት ይላኩ ወይም የሱቅ/አድራሽ ማመልከቻ ያስገቡ — በየቀኑ 1:30 – 4:00 (ምሽት) ፈጣን ምላሽ እንሰጣለን።'))}</p>
-      </div>
-      <div class="dm-grid2">
-        <div class="dm-cinfo">
-          <a class="dm-crow" href="tel:${SOCIAL.phones[0]}">
-            <span class="dm-icobox">${ico('headphones', 20)}</span>
-            <div><b>${esc(T('Call to Order & Support', 'ለማዘዝና ለድጋፍ ይደውሉ'))}</b><div class="mut mono">${SOCIAL.phones.join(' · ')}</div></div>
-          </a>
-          <a class="dm-crow" href="${esc(SOCIAL.telegramChannel)}" target="_blank" rel="noopener noreferrer">
-            <span class="dm-icobox ora">${ico('send', 20)}</span>
-            <div><b>${esc(T('Telegram Channel & Bot', 'የቴሌግራም ቻናል እና ቦት'))}</b><div class="mut">t.me/Godeliveryet · @${esc(botUser)}</div></div>
-          </a>
-          <a class="dm-crow" href="mailto:${esc(SOCIAL.email)}">
-            <span class="dm-icobox">${ico('mail', 20)}</span>
-            <div><b>${esc(T('Email', 'ኢሜይል'))}</b><div class="mut">${esc(SOCIAL.email)}</div></div>
-          </a>
-          <div class="dm-crow">
-            <span class="dm-icobox ora">${ico('pin', 20)}</span>
-            <div><b>${esc(T('Location & Hours', 'ቦታ እና የስራ ሰዓት'))}</b><div class="mut">${esc(T('Durame, Kembata Zone, Ethiopia · Daily 7:30 AM – 10:00 PM', 'ዱራሜ፣ ከምባታ ዞን · በየቀኑ 1:30 – 4:00 (ምሽት)'))}</div></div>
+      <div class="dm-reach-band">
+        <div class="dm-reach-main">
+          <div class="dm-sec-ey">${esc(T('Contact & Socials', 'አድራሻና ማህበራዊ ገጾች'))}</div>
+          <h2>${esc(T('Reach our Durame team directly', 'በዱራሜ በቀጥታ ያግኙን'))}</h2>
+          <p>${esc(T('Call to order, ask about a delivery, or join as a shop or rider — Durame, Kembata Zone, daily 7:30 AM – 10:00 PM.', 'በስልክ ለማዘዝ፣ ስለ ትዕዛዝ ለመጠየቅ ወይም እንደ ሱቅ እና አድራሽ ለመቀላቀል — ዱራሜ፣ ከምባታ ዞን፣ በየቀኑ 1:30 – 4:00 (ምሽት)።'))}</p>
+          <div class="dm-cta-row">
+            <a class="dm-btn-pri" style="text-decoration:none" href="tel:${SOCIAL.phones[0]}">${ico('headphones', 17)} ${esc(T('Call', 'ይደውሉ'))} ${SOCIAL.phones[0]}</a>
+            <a class="dm-btn-sec" href="${esc(botHref || SOCIAL.telegramChannel)}" target="_blank" rel="noopener noreferrer">${ico('send', 16)} @${esc(botUser)}</a>
           </div>
-          <div class="dm-wcard">
-            <b style="font-size:15px">${esc(T('Follow GO DELIVERY', 'GO DELIVERY ን ይከተሉ'))}</b>
-            <p>${esc(T('Instagram, Telegram Channel, X (@Godeliveryet), and TikTok updates for Durame.', 'በኢንስታግራም፣ በቴሌግራም፣ በኤክስ (@Godeliveryet) እና በቲክቶክ ይከተሉን።'))}</p>
-            ${socialLinksHtml()}
+          <div class="dm-reach-alt">
+            <a class="dm-reach-sublink mono" href="tel:${SOCIAL.phones[1]}">${ico('headphones', 14)} ${SOCIAL.phones[1]}</a>
+            <a class="dm-reach-sublink" href="mailto:${esc(SOCIAL.email)}">${ico('mail', 14)} ${esc(SOCIAL.email)}</a>
           </div>
         </div>
-
-        <div class="dm-cform">
-          <h3 style="margin:0 0 4px">${esc(T('Send us a message', 'መልዕክት ይላኩልን'))}</h3>
-          <p class="mut" style="margin:0 0 8px">${esc(T('Feedback, rider applications, and shop partnership requests go straight to our admin inbox & email.', 'አስተያየት፣ የአድራሽነት ማመልከቻ እና የሱቅ አጋርነት ጥያቄዎች በቀጥታ ለአስተዳዳሪያችን ይደርሳሉ።'))}</p>
-          ${S.landSentRes ? `
-            <div style="background:var(--w-bg);border:1px solid var(--ok);border-radius:14px;padding:16px;margin-top:10px">
-              <b style="color:var(--ok)">${esc(T('Request received', 'ጥያቄዎ ደርሷል'))} #${esc(S.landSentRes.id)}</b>
-              <p class="mut" style="margin:6px 0 8px">${esc(T('Saved for GO DELIVERY Admin and forwarded via Telegram & Email', 'ለ GO DELIVERY አስተዳዳሪ ተመዝግቦ በቴሌግራምና ኢሜይል ተልኳል'))} (${esc(SOCIAL.email)}).</p>
-              <p class="mut" style="margin:0 0 12px">${esc(S.landSentRes.summary)}</p>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
-                <a class="dm-btn-pri" style="text-decoration:none" href="${esc(botHref || SOCIAL.telegramChannel)}" target="_blank" rel="noopener noreferrer">${esc(T('Open Telegram', 'ቴሌግራም ክፈት'))}</a>
-                <a class="dm-btn-sec" href="tel:${SOCIAL.phones[0]}">${esc(T('Call', 'ይደውሉ'))} ${SOCIAL.phones[0]}</a>
-                <button type="button" class="dm-btn-sec" onclick="S.landSentRes=null;S.landSentMsg=null;draw()">${esc(T('Send Another', 'ሌላ ላክ'))}</button>
-              </div>
-            </div>
-          ` : `
-            <form onsubmit="landSendInquiry(event)">
-              <label for="cf_name">${esc(L('Full name'))}</label>
-              <input id="cf_name" type="text" placeholder="${esc(L('Your name'))}" required>
-              <label for="cf_phone">${esc(L('Phone number'))}</label>
-              <input id="cf_phone" type="tel" inputmode="numeric" placeholder="09xx xxx xxx" required>
-              <label for="cf_email">${esc(T('Email (optional)', 'ኢሜይል (አማራጭ)'))}</label>
-              <input id="cf_email" type="email" placeholder="you@example.com">
-              <label for="cf_topic">${esc(T('Topic', 'ርዕስ'))}</label>
-              <select id="cf_topic">
-                <option value="Customer Support">${esc(T('Customer Support', 'የደንበኞች ድጋፍ'))}</option>
-                <option value="Merchant Partnership">${esc(T('Merchant Partnership', 'የሱቅ አጋርነት'))}</option>
-                <option value="Become a Rider">${esc(T('Become a Rider', 'አድራሽ መሆን እፈልጋለሁ'))}</option>
-                <option value="General Feedback">${esc(T('General Feedback', 'ጠቅላላ አስተያየት'))}</option>
-              </select>
-              <label for="cf_msg">${esc(T('Message', 'መልዕክት'))}</label>
-              <textarea id="cf_msg" rows="3" placeholder="${esc(T('How can we help you in Durame?', 'በዱራሜ እንዴት ልንረዳዎት እንችላለን?'))}" required></textarea>
-              <p class="err" id="cf_err" role="alert"></p>
-              <button type="submit" class="dm-btn-pri" style="width:100%;justify-content:center;margin-top:6px" ${S.landSending ? 'disabled' : ''}>${esc(S.landSending ? T('Sending…', 'በመላክ ላይ…') : T('Send Message', 'መልዕክት ላክ'))}</button>
-            </form>
-          `}
+        <div class="dm-reach-channels">
+          <div class="dm-reach-ch-lbl">${esc(T('Follow ' + wb, wb + ' ን ይከተሉ'))}</div>
+          <div class="dm-ch-pills">
+            <a class="dm-ch-pill" href="${esc(SOCIAL.telegramChannel)}" target="_blank" rel="noopener noreferrer" aria-label="Telegram @Godeliveryet">${SOC_ICO.telegram}<span>Telegram</span></a>
+            <a class="dm-ch-pill" href="${esc(SOCIAL.instagram)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${SOC_ICO.instagram}<span>Instagram</span></a>
+            <a class="dm-ch-pill" href="${esc(SOCIAL.twitter)}" target="_blank" rel="noopener noreferrer" aria-label="X @Godeliveryet">${SOC_ICO.twitter}<span>X</span></a>
+            <a class="dm-ch-pill" href="${esc(SOCIAL.tiktok)}" target="_blank" rel="noopener noreferrer" aria-label="TikTok">${SOC_ICO.tiktok}<span>TikTok</span></a>
+          </div>
         </div>
       </div>
     </section>
