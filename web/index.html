@@ -1643,7 +1643,44 @@ setInterval(()=>{if(S.gate!='ok'||!S.user||S.user.role!='MERCHANT'||editing()||d
 const ICO=l=>`<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#2589FF"/><text x="8" y="11.5" font-size="9" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700">${l}</text></svg>`;
 const PAYBOX=`<div style="margin:10px 0"><div class="mut" style="margin-bottom:6px">Payment</div><div class="row" style="justify-content:flex-start"><span class="pm on">${ICO('$')} Cash on delivery</span><button type="button" class="pm off" onclick="toast('Telebirr is coming soon. Please pay cash on delivery.')">${ICO('T')} Telebirr \u00b7 Coming soon</button><button type="button" class="pm off" onclick="toast('CBE Birr is coming soon. Please pay cash on delivery.')">${ICO('C')} CBE Birr \u00b7 Coming soon</button></div></div>`;
 function toast(m){document.querySelectorAll('.toast').forEach(x=>x.remove());const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.append(e);const dur=Math.max(2500,m.length*60);setTimeout(()=>{if(e.parentNode){e.classList.add('out');setTimeout(()=>e.remove(),260)}},dur)}
-function openShop(id){S.mer=id;S.cartOpen=false;draw();scrollTo(0,0)}
+let _navT=null;
+function skelPageHtml(kind){
+ const rows=(n)=>Array.from({length:n},()=>`<div class="pg-sk-row"><div class="sk-b pg-sk-th"></div><div style="flex:1;min-width:0"><div class="sk-line lg" style="width:54%"></div><div class="sk-line md" style="width:80%"></div><div class="sk-line sm" style="width:40%"></div></div></div>`).join('');
+ if(kind==='search'){
+  return `<div class="view pg-skel"><div class="store-shell"><aside class="store-rail"><div class="sk-line lg" style="width:48%;margin-bottom:18px"></div><div class="sk-line md" style="width:100%;height:30px;margin-bottom:12px"></div><div class="sk-line md" style="width:100%;height:30px;margin-bottom:16px"></div><div class="sk-line sm" style="width:76%"></div><div class="sk-line sm" style="width:68%"></div><div class="sk-line sm" style="width:82%"></div><div class="sk-line sm" style="width:62%"></div></aside><div class="store-main"><div class="sk-line sm" style="width:120px;margin-bottom:8px"></div><div class="sk-line lg" style="width:240px;height:26px;margin-bottom:18px"></div><div class="pg-sk-grid2">${rows(4)}</div></div><aside class="store-aside"><div class="sk-b" style="height:142px"></div></aside></div></div>`;
+ }
+ if(kind==='home'){
+  return `<div class="view pg-skel"><div class="dash-shell"><div class="dash-main"><div class="sk-line sm" style="width:110px;margin-bottom:8px"></div><div class="sk-line lg" style="width:220px;height:26px;margin-bottom:18px"></div><div class="pg-sk-grid2" style="margin-bottom:22px"><div class="sk-b" style="height:220px;border-radius:18px"></div><div class="sk-b" style="height:220px;border-radius:18px"></div></div><div class="pg-sk-grid2">${rows(2)}</div></div><aside class="store-aside"><div class="sk-b" style="height:142px"></div></aside></div></div>`;
+ }
+ if(kind==='shop'){
+  return `<div class="view pg-skel"><div class="sk-b" style="height:190px;border-radius:20px;margin-bottom:16px"></div><div class="sk-line lg" style="width:48%;height:24px;margin-bottom:8px"></div><div class="sk-line sm" style="width:64%;margin-bottom:20px"></div>${rows(4)}</div>`;
+ }
+ return `<div class="view pg-skel"><div class="sk-line lg" style="width:200px;height:24px;margin-bottom:18px"></div>${rows(3)}</div>`;
+}
+function navTransition(kind,fn){
+ clearTimeout(_navT);
+ const red=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const app=$('#app');
+ if(red||!app||(S.gate!=='ok'&&S.gate!=='observe')){fn();return;}
+ const curNav=app.querySelector('.nav.cust-nav');
+ const navHtml=curNav?curNav.outerHTML:'';
+ app.classList.add('noanim');
+ app.innerHTML=connBarHtml()+`<p class="mut" id="wk"></p><p class="err" id="msg" role="alert"></p>`+skelPageHtml(kind)+navHtml+'<div style="height:16px"></div>';
+ scrollTo(0,0);
+ _navT=setTimeout(()=>{
+  fn();
+  const a=$('#app');
+  if(a){a.classList.add('noanim');const v=a.querySelector('.view');if(v){v.classList.remove('pg-in');void v.offsetWidth;v.classList.add('pg-in');}}
+ },150);
+}
+function openShop(id){
+ if(S.mer===id&&!S.cartOpen)return;
+ navTransition('shop',()=>{S.mer=id;S.cartOpen=false;draw();scrollTo(0,0)});
+}
+function closeShop(){
+ const kind=S.tab==='search'?'search':'home';
+ navTransition(kind,()=>{S.mer=null;draw();scrollTo(0,0)});
+}
 function statsPanel(){const s=S.stats;if(!s)return skHtml('kpis')+skHtml('cards');const k=(l,v,sub)=>`<div class="card kpi"><span class="mut">${l}</span><b>${v}</b>${sub?`<span class="mut">${sub}</span>`:''}</div>`;const v=s.visitors||{todayUnique:0,todayVisits:0,totalUnique:0,totalVisits:0,webVisits:0,appVisits:0};
  return `<h2 style="margin:6px 0 8px">Overview</h2><div class="kpis">${k('Visitors today',v.todayUnique,v.todayVisits+' visits')}${k('Total visitors',v.totalUnique,v.totalVisits+' total visits')}${k('Orders today',s.today.orders,etb(s.today.sales)+' sales')}${k('Orders all time',s.all.orders,s.all.delivered+' delivered · '+s.all.cancelled+' cancelled')}${k('Sales (delivered)',etb(s.all.sales))}${k('Platform commission',etb(s.all.commission),etb(s.today.commission)+' today')}${k('Paid to drivers',etb(s.all.driverPay))}</div>
  <h3 style="margin:14px 0 8px">Drivers</h3><div class="card tw"><table><tr class="hd"><th>Driver<th>Deliveries<th>Today<th>Total earned</tr>${s.drivers.map(d=>`<tr><td data-l="Driver"><b>${esc(d.name)}</b><td data-l="Deliveries">${d.deliveries}<td data-l="Today">${etb(d.today)}<td data-l="Total earned">${etb(d.amount)}</tr>`).join('')||'<tr><td colspan="4">No deliveries yet.</td></tr>'}</table></div>
@@ -1829,7 +1866,11 @@ const CATS=[['All','utensils'],['Food','burger'],['Grocery','cart'],['Local Reta
 const TABS=[['home','home','Home'],['search','search','Search'],['orders','receipt','Orders'],['me','user','Profile']];
 const OPEN=['CONFIRMED','PREPARING','ASSIGNED','ON_THE_WAY'];
 async function loadQuotes(){const c0=locNow();if(!S.tok||!c0||!S.city)return;try{const qs=await api(`/quotes?cityId=${S.city.id}&lat=${c0.lat}&lon=${c0.lon}`);S.qs=Object.fromEntries(qs.map(q=>[q.merchantId,q]))}catch(e){}}
-function goTab(t){S.tab=t;S.mer=null;S.cartOpen=false;draw();scrollTo(0,0)}
+function goTab(t){
+ if(S.tab===t&&S.mer==null&&!S.cartOpen&&!S.errandOpen){scrollTo({top:0,behavior:'smooth'});return;}
+ const kind=t==='search'?'search':t==='home'?'home':'page';
+ navTransition(kind,()=>{S.tab=t;S.mer=null;S.cartOpen=false;S.errandOpen=false;draw();scrollTo(0,0)});
+}
 Object.assign(AM,{
 "Forgot password?":"የይለፍ ቃል ረሱ?","Verify your phone":"ስልክ ቁጥርዎን ያረጋግጡ","Open Telegram":"ቴሌግራም ክፈት","We use Telegram to send your code. It is free.":"የማረጋገጫ ኮዱን በቴሌግራም በነፃ እንልክልዎታለን።",
 "1. Tap Start in Telegram":"1. በቴሌግራም ላይ Start የሚለውን ይጫኑ","2. Tap Share my phone number":"2. «ስልኬን አጋራ» የሚለውን ይንኩ","3. Come back here and type your code":"3. ወደዚህ ተመልሰው ኮዱን ያስገቡ",
@@ -2148,16 +2189,17 @@ function searchPage(){const srt=S.sort||'near';
  <div id="sres">${searchResultsHtml()}</div></div>`}
 function itemRow(m,i,cart,obs){const authed=!!S.tok,showPrice=authed&&i.priceEtb!=null,c=cart.find(x=>x.id==i.id);return `<div class="item">${tileHtml(i.name,m.vertical,i.imageUrl)}<div class="tx"><b>${esc(i.name)}</b>${showPrice?`<div class="pr">${br(i.priceEtb)}</div>`:`<div class="mut" style="font-size:12px">${L('Log in for price')}</div>`}</div>${obs?`<button type="button" class="alt" style="padding:5px 10px;min-height:32px;font-size:12px" onclick="promptOrderAuth()">${L(!authed?'Log in':'View only')}</button>`:c?`<div class="step"><button aria-label="−" onclick="addI(${m.id},${i.id},-1)">−</button><b>${c.n}</b><button aria-label="+" onclick="addI(${m.id},${i.id},1)">+</button></div>`:`<button class="add" aria-label="${L('Add')} ${esc(i.name)}" onclick="addI(${m.id},${i.id},1)">+</button>`}</div>`}
 function shopPage(){const m=S.merchants.find(x=>x.id==S.mer);if(!m)return '';const authed=!!S.tok,obs=S.gate=='observe'||!authed,q=obs?null:(S.qs||{})[m.id],tooFar=!!(q&&!q.inZone),cart=(obs||tooFar)?[]:(S.cartM==m.id?S.cart:[]),img=shopImg(m),baseFee=Math.max(30,(m.zone&&m.zone.baseFee)||30),maxKm=Math.max(10,(m.zone&&m.zone.maxRadiusKm)||10);
- return `<div class="view"><div class="shophead${img?' has-img':''}" style="background:${grad(m.name)}"><button class="back" aria-label="${L('Back')}" onclick="S.mer=null;draw()">${ico('arrowLeft',18)}</button><span class="big">${shopEmoji(m)}</span>${img?`<img class="ph" src="${esc(img)}" alt="${esc(m.name)}" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>
+ return `<div class="view"><div class="shophead${img?' has-img':''}" style="background:${grad(m.name)}"><button class="back" aria-label="${L('Back')}" onclick="closeShop()">${ico('arrowLeft',18)}</button><span class="big">${shopEmoji(m)}</span>${img?`<img class="ph" src="${esc(img)}" alt="${esc(m.name)}" decoding="async" fetchpriority="high" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>
  <div class="card shop-sheet"><h2 style="margin:0;font-size:26px">${esc(m.name)}</h2><div class="mut" style="margin-top:4px">${L(m.vertical)} · ${esc(m.address||m.zone.name)}</div>${m.vertical=='Construction Material'?`<div class="mut" style="margin-top:6px">${ico('bike',14,'si')} ${L('Motorbike delivery only — compact tools & supplies')}</div>`:''}${q?`<div class="mini"><span>${ico('clock',14)} ${q.etaMin}–${q.etaMax} ${L('min')}</span><span aria-hidden="true">·</span><span>${ico('bike',14)} ${br(q.fee)}</span><span aria-hidden="true">·</span><span>${ico('pin',14)} ${q.distanceKm.toFixed(1)} ${L('km')}</span></div>`:authed?`<div class="mini"><span>${ico('bike',14)} ${L('From')} ${br(baseFee)}</span><span aria-hidden="true">·</span><span>${ico('pin',14)} ${maxKm} ${L('km')}</span></div>`:`<div class="mini"><span>${ico('pin',14)} ${maxKm} ${L('km')}</span><span aria-hidden="true">·</span><span>${L('Log in to view item & delivery prices')}</span></div>`}${obs?`<p class="mut" style="margin:8px 0 0"><b>${L('Observe only')}</b> · ${L('Log in to view item & delivery prices')} · <a href="#login" onclick="S.observe=false;goLogin();return false">${L('Log in')}</a></p>`:tooFar?`<p class="err">${L('This shop is too far from you.')} ${L('We deliver up to')} ${q.maxKm} ${L('km')}</p>`:''}</div>
  <h3 class="sec" style="margin:14px 2px 10px">${L('Menu')}</h3>${m.items.map(i=>itemRow(m,i,cart,obs||tooFar)).join('')||`<div class="card">${L('No items available right now.')}</div>`}</div>`}
 async function addI(mid,iid,d){const ok=await addItem(mid,iid,d);if(!ok)return;if(d>0&&navigator.vibrate)navigator.vibrate(15);const e=document.querySelector('.cartbar');if(e){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}
 function cartBar(){if(S.cartM==null||!S.cart.length)return '';const n=S.cart.reduce((s,c)=>s+c.n,0),sub=S.cart.reduce((s,c)=>s+c.p*c.n,0);return `<div class="cartbar" role="button" tabindex="0" onclick="openCart()"><span><span class="cnt">${n}</span>${L('View cart')}</span><span>${br(sub)}</span></div>`}
-function openCart(){S.cartOpen=true;draw();scrollTo(0,0)}
+function openCart(){navTransition('page',()=>{S.cartOpen=true;draw();scrollTo(0,0)})}
+function closeCart(){const k=S.mer!=null?'shop':S.tab==='search'?'search':'home';navTransition(k,()=>{S.cartOpen=false;draw();scrollTo(0,0)})}
 function payBox(){return `<div class="mut" style="margin-bottom:8px">${L('Payment')}</div><div class="row" style="justify-content:flex-start"><span class="pm on">${ICO('$')} ${L('Cash on delivery')}</span><button type="button" class="pm off" onclick="toast(L('Telebirr is coming soon. Please pay cash on delivery.'))">${ICO('T')} Telebirr · ${L('Coming soon')}</button><button type="button" class="pm off" onclick="toast(L('CBE Birr is coming soon. Please pay cash on delivery.'))">${ICO('C')} CBE Birr · ${L('Coming soon')}</button></div>`}
 function clearCart(){S.cart=[];S.cartM=null;S.cartOpen=false;S.checkoutKey=null;saveDraft();draw()}
 function cartPage(){const m=S.merchants.find(x=>x.id==S.cartM);if(!m)return '';const q=(S.qs||{})[m.id],sub=S.cart.reduce((s,c)=>s+c.p*c.n,0),fee=q?q.fee:0,tip=S.tip,ok=!q||q.inZone,curLoc=locNow();
- return `<div class="view"><div class="row" style="justify-content:space-between"><div class="row" style="justify-content:flex-start;gap:12px"><button class="alt ibtn" aria-label="${L('Back')}" onclick="S.cartOpen=false;draw()">${ico('arrowLeft',18)}</button><h2 style="margin:0">${L('Your cart')}</h2></div><button class="alt" style="padding:6px 12px;font-size:12px" onclick="clearCart()">${L('Clear')}</button></div>
+ return `<div class="view"><div class="row" style="justify-content:space-between"><div class="row" style="justify-content:flex-start;gap:12px"><button class="alt ibtn" aria-label="${L('Back')}" onclick="closeCart()">${ico('arrowLeft',18)}</button><h2 style="margin:0">${L('Your cart')}</h2></div><button class="alt" style="padding:6px 12px;font-size:12px" onclick="clearCart()">${L('Clear')}</button></div>
  <div class="card" style="margin-top:12px"><b style="display:inline-flex;align-items:center;gap:8px">${shopEmoji(m)} ${esc(m.name)}</b>${S.cart.map(c=>`<div class="row" style="margin:12px 0 0"><span>${esc(c.name)}<br><span class="mut">${br(c.p)}</span></span><div class="step"><button aria-label="−" onclick="addI(${m.id},${c.id},-1)">−</button><b>${c.n}</b><button aria-label="+" onclick="addI(${m.id},${c.id},1)">+</button></div></div>`).join('')}</div>
  <div class="card"><div class="row"><div><div class="mut">${L('Delivering to')}</div><b>${ico('pin',15,'si')}${curLoc?locLabel():L('Choose where to deliver.')}</b>${curLoc&&curLoc.note?`<div class="mut">${esc(curLoc.note)}</div>`:''}</div><button class="alt" onclick="S.addrOpen=true;draw()">${L('Change')}</button></div><input id="dn" type="text" maxlength="120" style="width:100%;margin-top:10px" placeholder="${L('Note for the rider (optional)')}" value="${esc(S.dnote||'')}" oninput="S.dnote=this.value;saveDraft()"></div>
  <div class="card"><div class="mut" style="margin-bottom:8px">${L('Driver tip (goes 100% to the rider)')}</div><div class="pills">${[0,10,20,30].map(t=>`<button class="pill2 ${tip==t?'on':''}" onclick="S.tip=${t};saveDraft();draw()">${t?br(t):L('No tip')}</button>`).join('')}</div></div>
