@@ -72,7 +72,7 @@ html[data-theme="light"] .nav{
   border-top:1px solid rgba(15,23,42,.08);
 }
 
-.card,.item,.rc,.dbox,.search,.wkc,.shop-sheet,.cat .ic,.chipbtn,.adm-filter input[type=search],.pill2:not(.on){
+.card,.item,.rc,.dbox,.search,.wkc,.shop-sheet,.chipbtn,.adm-filter input[type=search],.pill2:not(.on){
   background:var(--glass-bg);
   border-color:var(--glass-bdr);
   box-shadow:var(--glass-sh);
@@ -101,7 +101,6 @@ html[data-theme="light"] .rc,
 html[data-theme="light"] .dbox,
 html[data-theme="light"] .search,
 html[data-theme="light"] .shop-sheet,
-html[data-theme="light"] .cat .ic,
 html[data-theme="light"] .chipbtn,
 html[data-theme="light"] .adm-filter input[type=search],
 html[data-theme="light"] .pill2:not(.on){
