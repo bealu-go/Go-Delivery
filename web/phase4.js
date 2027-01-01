@@ -153,8 +153,13 @@ if(!document.getElementById('dm-phase4-css')){
 .pm-badge{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;flex:0 0 auto}
 .acct-box{margin-top:10px;padding:12px;border-radius:14px;border:1px dashed rgba(37,137,255,.45);background:var(--tint-bg,rgba(37,137,255,.08));min-width:0;overflow-wrap:break-word}
 .proof-thumb{max-width:100%;max-height:180px;border-radius:12px;border:1px solid var(--line);display:block;margin-top:8px;object-fit:contain;background:#000}
-.errand-hero{background:linear-gradient(135deg,rgba(245,130,32,.18),rgba(37,137,255,.16));border:1px solid rgba(245,130,32,.38);border-radius:20px;padding:14px 16px;margin:12px 0;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-width:0;overflow-wrap:break-word}
-.errand-hero:hover{border-color:#F58220}
+.errand-hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 14px;margin:2px 0 4px;cursor:pointer;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;min-width:0;overflow-wrap:break-word;transition:border-color .18s ease,background-color .18s ease}
+.errand-hero-l{display:flex;align-items:center;gap:11px;min-width:0;flex:1 1 auto}
+.errand-ico{width:38px;height:38px;border-radius:11px;background:rgba(245,130,32,.14);color:#FB923C;display:grid;place-items:center;flex:none}
+html[data-theme="light"] .errand-ico{background:rgba(232,113,18,.11);color:#C2410C}
+.errand-cta{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;font-size:12.5px;font-weight:700;background:#C2410C;color:#fff;white-space:nowrap;flex:none}
+@media(max-width:480px){.errand-cta{padding:6px 11px;font-size:12px}}
+@media(hover:hover) and (pointer:fine){.errand-hero:hover{border-color:rgba(245,130,32,.55)}}
 .reord-row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
 .reord-row::-webkit-scrollbar{display:none}
 .reord-card{min-width:210px;max-width:240px;flex:0 0 auto;background:var(--glass-bg,var(--card));border:1px solid var(--glass-bdr,var(--line));border-radius:16px;padding:11px 13px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;overflow-wrap:break-word}
@@ -706,10 +711,8 @@ window.openErrandPage=async function(){
    recName:'',recPhone:'',note:'',tip:0
   };
  }
- S.errandOpen=true;S.mer=null;S.cartOpen=false;
- loadPayCfg();
- fetchErrandQuote();
- draw();scrollTo(0,0);
+ const go=()=>{S.errandOpen=true;S.mer=null;S.cartOpen=false;loadPayCfg();fetchErrandQuote();draw();scrollTo(0,0);};
+ if(typeof navTransition==='function')navTransition('page',go);else go();
 };
 
 async function fetchErrandQuote(){
@@ -842,7 +845,7 @@ homePage=function(){
  const qs=Object.values(S.qs||{});
  const maxSurge=qs.reduce((m,q)=>Math.max(m,q.surgeFee||0),0);
  const surgePill=maxSurge>0?`<div class="card" style="margin:0 0 10px;border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.10);display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="display:inline-flex;align-items:center;gap:6px">${ico('flame',15,'si m0')} <b>${L('Rain / Rush Surge')} active</b></span><span class="pill w">+${br(maxSurge)}</span></div>`:'';
- const errandBanner=`<div class="errand-hero" role="button" tabindex="0" onclick="openErrandPage()" onkeydown="if(event.key=='Enter')openErrandPage()"><div><div style="font-weight:800;font-size:16px;display:inline-flex;align-items:center;gap:7px">${ico('briefcase',17,'si m0')} ${L('Send Anything')}</div><div class="mut" style="font-size:12.5px;margin-top:2px">${L('Courier pickup & drop-off across Durame')}</div></div><span class="pill" style="background:#F58220;color:#fff">${L('Request Pickup')}</span></div>`;
+ const errandBanner=`<div class="errand-hero" role="button" tabindex="0" onclick="openErrandPage()" onkeydown="if(event.key=='Enter'||event.key==' '){event.preventDefault();openErrandPage()}"><div class="errand-hero-l"><span class="errand-ico">${ico('briefcase',18,'si m0')}</span><div style="min-width:0"><div style="font-weight:700;font-size:14.5px;color:var(--r);line-height:1.25">${L('Send Anything')}</div><div class="mut" style="font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${L('Courier pickup & drop-off across Durame')}</div></div></div><span class="errand-cta">${L('Request Pickup')}</span></div>`;
  let reordHtml='';
  if(S.tok&&Array.isArray(S.orders)){
   const seen=new Set(),picks=[];
@@ -857,6 +860,8 @@ homePage=function(){
    reordHtml=`<div class="sec"><h3>${L('Order again')}</h3><span class="mut">1-tap</span></div><div class="reord-row">${picks.map(({o,m})=>`<div class="reord-card"><div><b>${esc(m.name)}</b><div class="mut" style="font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.items.map(i=>i.qty+'× '+esc(i.name)).join(', ')}</div></div><div class="row"><b class="mono">${br(o.total)}</b><button type="button" style="min-height:32px;padding:4px 10px;font-size:12px" onclick="reorder(${o.id})">${L('Order again')}</button></div></div>`).join('')}</div>`;
   }
  }
+ const slot='<div id="dm-home-slot"></div>';
+ if(h.includes(slot))return h.replace(slot,surgePill+errandBanner+reordHtml);
  return h.replace('<div class="banners">',surgePill+errandBanner+reordHtml+'<div class="banners">');
 };
 
